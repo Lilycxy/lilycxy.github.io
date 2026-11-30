@@ -1,0 +1,1823 @@
+{
+  "format": 1,
+  "target": "client",
+  "project_id": "m_hv0j",
+  "sources": {
+    "engine-res": {
+      "tag": "stable",
+      "base_url": "https://tapcode-sce.spark.xd.com/src/engine-res/"
+    },
+    "urhox-libs": {
+      "tag": "1.0.112/version",
+      "base_url": "https://tapcode-sce.spark.xd.com/src/urhox-libs/"
+    },
+    "official-res": {
+      "tag": "1.1.942/version",
+      "base_url": "https://tapcode-sce.spark.xd.com/src/official-res/"
+    }
+  },
+  "asset_prefixes": [
+    "assets",
+    "scripts"
+  ],
+  "entry": "main.lua",
+  "preload_groups": [
+    "journal_cards",
+    "game_audio",
+    "#config"
+  ],
+  "files": [
+    {
+      "uuid": "A7DOEXLy46Kju1Zs--JB6jI_",
+      "ext": ".png",
+      "hash": "e7eabc23",
+      "size": 13942,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/scorpion.png"
+    },
+    {
+      "uuid": "A9hqaQkJl9bzdCohf4xGRhYE",
+      "ext": ".png",
+      "hash": "f3f3e1ae",
+      "size": 1207,
+      "fs_path": "sprites/防御塔/雀鹰.png"
+    },
+    {
+      "uuid": "A9w9oU3nYoG3ytls_TZfQ5MK",
+      "ext": ".wav",
+      "hash": "8685223c",
+      "size": 9004,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/echo.wav"
+    },
+    {
+      "uuid": "ADd88ax3Ryb30Dc5WrjCLQmZ",
+      "ext": ".png",
+      "hash": "7878bd27",
+      "size": 1358,
+      "fs_path": "sprites/敌人/蚂蚁.png"
+    },
+    {
+      "uuid": "AF5u8YPnW47muqq-6ECqcwe8",
+      "ext": ".png",
+      "hash": "bb088be7",
+      "size": 54872,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/meerkat.png"
+    },
+    {
+      "uuid": "AJX4AeweG5sKO-VhDNX6EhZn",
+      "ext": ".ogg",
+      "hash": "d1560ccb",
+      "size": 431715,
+      "fs_path": "audio/music/won.ogg"
+    },
+    {
+      "uuid": "AMJPqeuyuRIIVjDxhZ8JkZxu",
+      "ext": ".wav",
+      "hash": "cb05f969",
+      "size": 23084,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/recycle.wav"
+    },
+    {
+      "uuid": "AWE_-Q9k1IVmHG2RgQVBQY0u",
+      "ext": ".png",
+      "hash": "5c1a716a",
+      "size": 54393,
+      "fs_path": "ui/journal/cards/hedgehog.png"
+    },
+    {
+      "uuid": "AbfEuWVCyh7hYtbuHG2pkg03",
+      "ext": ".png",
+      "hash": "e189f4c0",
+      "size": 72005,
+      "fs_path": "ui/journal/portraits/boar.png"
+    },
+    {
+      "uuid": "AgB7efLBzXmMij7GW2rERA3A",
+      "ext": ".png",
+      "hash": "5f0c8e7e",
+      "size": 1535,
+      "fs_path": "sprites/防御塔/灰狼.png"
+    },
+    {
+      "uuid": "AhY9KTpH8cOvXT-drzIsEwPB",
+      "ext": ".lua",
+      "hash": "38b11fd6",
+      "size": 2868,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/Campaign.lua"
+    },
+    {
+      "uuid": "AiFqCezEi4NYem2VD1qFo60W",
+      "ext": ".lua",
+      "hash": "bee77cad",
+      "size": 9109,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/Levels.lua"
+    },
+    {
+      "uuid": "Ap7TCZdOiyC0GcZuCM6oSr4o",
+      "ext": ".png",
+      "hash": "e2e04551",
+      "size": 15879,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/water_snake.png"
+    },
+    {
+      "uuid": "Avl7sVhDQUU6SZy9agFp93rc",
+      "ext": ".png",
+      "hash": "cd052851",
+      "size": 45308,
+      "fs_path": "ui/journal/portraits/mantis.png"
+    },
+    {
+      "uuid": "Ax6D6TZeC7XB3fKYdgE9NnQH",
+      "ext": ".png",
+      "hash": "e40e7ea9",
+      "size": 18383,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/cricket.png"
+    },
+    {
+      "uuid": "AzcKKU5xjpBpghqeUkK1kKt_",
+      "ext": ".png",
+      "hash": "40d292d3",
+      "size": 60010,
+      "fs_path": "ui/journal/portraits/locust.png"
+    },
+    {
+      "uuid": "B43bIaripNynlII3h1ZqMLM6",
+      "ext": ".png",
+      "hash": "7141b8b7",
+      "size": 19571,
+      "fs_path": "ui/journal/portraits/egret.png"
+    },
+    {
+      "uuid": "B4ez-QRhTJTpte19cv9CqXH4",
+      "ext": ".png",
+      "hash": "38a5a7aa",
+      "size": 905,
+      "fs_path": "sprites/防御塔/白鹭.png"
+    },
+    {
+      "uuid": "B5736SZCcfkBsBGNDah757ue",
+      "ext": ".png",
+      "hash": "03ee8613",
+      "size": 49096,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/bagworm.png"
+    },
+    {
+      "uuid": "B6V3OX_rUIFuFKJPyVDX4v5R",
+      "ext": ".lua",
+      "hash": "009168d2",
+      "size": 3785,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/Art/Animals.lua"
+    },
+    {
+      "uuid": "B8XzaTHB9It0GA6jCNcKEGTT",
+      "ext": ".json",
+      "hash": "82409b00",
+      "size": 1742,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "ui/templates/incoming-mouse.ui.json"
+    },
+    {
+      "uuid": "B95JQcOoifA1IPM_vhCUM20e",
+      "ext": ".jpg",
+      "hash": "a36c2d15",
+      "size": 185910,
+      "fs_path": "ui/level-cards/reed_marsh.jpg"
+    },
+    {
+      "uuid": "BBZsiTPzmZOKzxQvncZ8iZ_0",
+      "ext": ".png",
+      "hash": "08861b26",
+      "size": 18354,
+      "fs_path": "ui/journal/cards/egret.png"
+    },
+    {
+      "uuid": "BEflcVul13nCnTMFjCQsW1R-",
+      "ext": ".ogg",
+      "hash": "f837b0ea",
+      "size": 655271,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/music/menu.ogg"
+    },
+    {
+      "uuid": "BGNKSZQWIqqYIXeUyPPHVrk4",
+      "ext": ".wav",
+      "hash": "c04cc54c",
+      "size": 17324,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/blocked.wav"
+    },
+    {
+      "uuid": "BHP7IXKaOafL48NVi8FfjHza",
+      "ext": ".json",
+      "hash": "7702896e",
+      "size": 5862,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "ui/victory.ui.json"
+    },
+    {
+      "uuid": "BJKj8fqSPN8VEB7guu9ADiMP",
+      "ext": ".png",
+      "hash": "b05af197",
+      "size": 1035,
+      "fs_path": "sprites/防御塔/水獭.png"
+    },
+    {
+      "uuid": "BS9QmdVGnXs3uVbFhYQ68x5q",
+      "ext": ".wav",
+      "hash": "418ef370",
+      "size": 37420,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/howl.wav"
+    },
+    {
+      "uuid": "BTEi6UQ2btymBwdYtJ3XBjym",
+      "ext": ".jpg",
+      "hash": "7641e882",
+      "size": 190353,
+      "fs_path": "ui/level-cards/chirping_grove.jpg"
+    },
+    {
+      "uuid": "BTeO-XaaM4cw8_fAev8iZiqj",
+      "ext": ".png",
+      "hash": "0f174488",
+      "size": 948,
+      "fs_path": "sprites/敌人/水蛇.png"
+    },
+    {
+      "uuid": "BVP5OTlC-AB5yzZO57h-lvwy",
+      "ext": ".png",
+      "hash": "f8a4cfde",
+      "size": 1198,
+      "fs_path": "sprites/敌人/夜蛾.png"
+    },
+    {
+      "uuid": "BWUtAcSj-geFiOGaJJRnz-al",
+      "ext": ".png",
+      "hash": "809069c4",
+      "size": 985,
+      "fs_path": "sprites/敌人/田鼠.png"
+    },
+    {
+      "uuid": "B_STEWojKFqlVI7QhT4jZIRy",
+      "ext": ".png",
+      "hash": "3d722ae4",
+      "size": 18174,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/woodpecker.png"
+    },
+    {
+      "uuid": "BaMFGYtAbLstO1eon-OceDoO",
+      "ext": ".json",
+      "hash": "2c1c084c",
+      "size": 1706,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "ui/templates/incoming-ant.ui.json"
+    },
+    {
+      "uuid": "Bcm3sSbW51tPtmJDEsIi7xS0",
+      "ext": ".png",
+      "hash": "2d49fa40",
+      "size": 51653,
+      "fs_path": "ui/journal/cards/lynx.png"
+    },
+    {
+      "uuid": "BfmFyZXyYJ3mfzYULxYPxCZW",
+      "ext": ".wav",
+      "hash": "aa4490df",
+      "size": 12204,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/insect.wav"
+    },
+    {
+      "uuid": "BgCviebFkuFhKjMsq6Cjz4K1",
+      "ext": ".json",
+      "groups": [
+        "#blocking"
+      ],
+      "source": "official-res",
+      "refs": [
+        "AvmfQQWPOJKQln4kISbq1qsK",
+        "B9gxWZGEvJv99DLadVBNjeBm",
+        "C5TH8Um7enDvsccQp0yKaFKv",
+        "ENWpeS8aUuN3DMZ4kLZtqc6Q",
+        "EPbSsW5xhUNav0MZt0b_VGe-",
+        "Ej2uwTLda_LOVYIAw4Bs_Hog",
+        "F4ItQUiV0gmvAelLXpk5yrTs",
+        "FmD_MVX6NJVaeW9vdQ4EIlTq",
+        "FmaJEb00vYdE9vFmbO60Xkn6",
+        "Fr5sya5vN3P0bfThXYJ2XcGw",
+        "G2FlEdwwzR0rliGuXVgGpK2C",
+        "Gegssbk9ZAijVsigDH-iMHAR",
+        "HBTyuRZ6z-VATB16tjmWi3Uo",
+        "HIsCIUT7yv1mueg3KlvzX2Xz",
+        "HTriplanarTech01aB2cDe",
+        "KTriplanarShaderFinal1",
+        "XimTixnDEW7k2OzjV7sFq9vM",
+        "iV_WrtdX3cKmljRIMhn5PZlT"
+      ],
+      "fs_path": "generated/__official_pinned_refs__.json"
+    },
+    {
+      "uuid": "BggRYZI8TrqHYU2VDSvYum7M",
+      "ext": ".png",
+      "hash": "fc36c977",
+      "size": 1000,
+      "fs_path": "sprites/敌人/蟋蟀.png"
+    },
+    {
+      "uuid": "Bhd8QUPiIongh6DSTFLd3YDP",
+      "ext": ".wav",
+      "hash": "b42a9ba0",
+      "size": 24620,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/wave_start.wav"
+    },
+    {
+      "uuid": "Bkji6eCalqQz_LXxMh0ZwBTF",
+      "ext": ".lua",
+      "hash": "3b6e5c88",
+      "size": 2014,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/Art/Pixel.lua"
+    },
+    {
+      "uuid": "Bq5HOQsoR7vPTlqnlmt3mdUK",
+      "ext": ".png",
+      "hash": "1b8d0d91",
+      "size": 56688,
+      "fs_path": "ui/journal/portraits/lizard.png"
+    },
+    {
+      "uuid": "BsHcQQJIY2qD5gu5NvbJxnbD",
+      "ext": ".png",
+      "hash": "dbc0b4f9",
+      "size": 1336,
+      "fs_path": "sprites/敌人/野鹿.png"
+    },
+    {
+      "uuid": "BtWo2Xx3q2M13NkIiPx9IOsP",
+      "ext": ".png",
+      "hash": "0d1767bf",
+      "size": 1274,
+      "fs_path": "sprites/敌人/溪蟹.png"
+    },
+    {
+      "uuid": "BtfF-TH095rBnSJ5KDh7Z0_E",
+      "ext": ".jpg",
+      "hash": "6fdd2c14",
+      "size": 189798,
+      "fs_path": "ui/level-cards/meadow.jpg"
+    },
+    {
+      "uuid": "BxeJof4jbKIzjID2BLPftZTM",
+      "ext": ".json",
+      "hash": "a3300a74",
+      "size": 19891,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Levels/levels.json"
+    },
+    {
+      "uuid": "C0hqeeUpNAuSzIwBwhRmF_5u",
+      "ext": ".lua",
+      "hash": "ad39a91f",
+      "size": 3378,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/EnemyConfig.lua"
+    },
+    {
+      "uuid": "C35_eds7DmJ5qBGpuEgmQ7wt",
+      "ext": ".jpg",
+      "hash": "06bd9f89",
+      "size": 247679,
+      "fs_path": "ui/level-cards/echo_grotto.jpg"
+    },
+    {
+      "uuid": "C37xUXE9313M6v6ESDxAy3_u",
+      "ext": ".ogg",
+      "hash": "25e4ed44",
+      "size": 793659,
+      "fs_path": "audio/music/battle.ogg"
+    },
+    {
+      "uuid": "C6qMGVrrjvKO3sU6t3F26RDc",
+      "ext": ".lua",
+      "hash": "0004b1ed",
+      "size": 8481,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/Audio.lua"
+    },
+    {
+      "uuid": "C7-2uQbOdgms6v1YGHFipFBs",
+      "ext": ".png",
+      "hash": "78e5f5cd",
+      "size": 13121,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/buffalo.png"
+    },
+    {
+      "uuid": "C7Q7KcuDvhSvlyfdJpnENxrE",
+      "ext": ".png",
+      "hash": "0554513d",
+      "size": 1053,
+      "fs_path": "sprites/防御塔/狐獴.png"
+    },
+    {
+      "uuid": "CDLgCVdOhq9_A5QG0qOtsttv",
+      "ext": ".png",
+      "hash": "7c339397",
+      "size": 1341,
+      "fs_path": "ui/journal/check.png"
+    },
+    {
+      "uuid": "CDYp-c5Q2iMZ6iQnWx26qyvD",
+      "ext": ".png",
+      "hash": "7d90f4d5",
+      "size": 39064,
+      "fs_path": "ui/journal/portraits/deer.png"
+    },
+    {
+      "uuid": "CF1OgTbNrrAfYRUWgi9tIT3i",
+      "ext": ".lua",
+      "hash": "714e6ba6",
+      "size": 7763,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/TowerConfig.lua"
+    },
+    {
+      "uuid": "CGZNSVxqP8OGCwOnHv8aPc7s",
+      "ext": ".png",
+      "hash": "2e975b3a",
+      "size": 1219,
+      "fs_path": "ui/journal/book.png"
+    },
+    {
+      "uuid": "CJ_tQWNNC0giPVheaW7tBXRT",
+      "ext": ".png",
+      "hash": "e814d4ab",
+      "size": 42905,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/aphid.png"
+    },
+    {
+      "uuid": "CL7cSQOUOgUputZMDpbp0hvu",
+      "ext": ".png",
+      "hash": "8633915d",
+      "size": 16732,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/tiger.png"
+    },
+    {
+      "uuid": "CLj-IaCstV9bgbkPyEiTCfNa",
+      "ext": ".lua",
+      "hash": "4485ca0c",
+      "size": 970,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/DefaultLevel.lua"
+    },
+    {
+      "uuid": "CPsfifO0aL8zOb9an8xC3D4L",
+      "ext": ".png",
+      "hash": "14e1fb1d",
+      "size": 1313,
+      "fs_path": "sprites/防御塔/猞猁.png"
+    },
+    {
+      "uuid": "CVfa8ZkaNReKcSfo4Zzz0yIZ",
+      "ext": ".wav",
+      "hash": "243e9b9f",
+      "size": 17964,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/pounce.wav"
+    },
+    {
+      "uuid": "CYBjGaBVm71ONGD45aBBTJVP",
+      "ext": ".png",
+      "hash": "fa0b7855",
+      "size": 61145,
+      "fs_path": "ui/journal/portraits/lynx.png"
+    },
+    {
+      "uuid": "CYLEOShy7qPvYDZiZpHjpftO",
+      "ext": ".png",
+      "hash": "4634c5bf",
+      "size": 13734,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/river_crab.png"
+    },
+    {
+      "uuid": "CbZaCdN-oxKuYAqUXVqE7YA9",
+      "ext": ".png",
+      "hash": "d9e5b3e7",
+      "size": 924,
+      "fs_path": "ui/journal/tab-enemies-on.png"
+    },
+    {
+      "uuid": "CbuPwWnZ1ap8SoUmIxR92_n_",
+      "ext": ".lua",
+      "hash": "576b6c48",
+      "size": 3950,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/Art/Journal.lua"
+    },
+    {
+      "uuid": "Cd2LufDsAXquYjvx6joReKzM",
+      "ext": ".png",
+      "hash": "362b231f",
+      "size": 2871908,
+      "fs_path": "ui/title/meadow.png"
+    },
+    {
+      "uuid": "Cew0UeHNp8Yai9rwBVhQ1lcz",
+      "ext": ".json",
+      "hash": "de6e0751",
+      "size": 2171,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "ui/pause.ui.json"
+    },
+    {
+      "uuid": "CfevcbYr0EgLFq85O1sDHuAT",
+      "ext": ".png",
+      "hash": "a1d6bff6",
+      "size": 1260,
+      "fs_path": "sprites/防御塔/刺猬.png"
+    },
+    {
+      "uuid": "ClIQGfBHVHPdAIF2TIku0nYU",
+      "ext": ".png",
+      "hash": "9c80f8a6",
+      "size": 39874,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/locust.png"
+    },
+    {
+      "uuid": "CmZL0aWPmwB_QfDfNfEELZSz",
+      "ext": ".jpg",
+      "hash": "224a4ff3",
+      "size": 175600,
+      "fs_path": "ui/level-cards/sand_bend.jpg"
+    },
+    {
+      "uuid": "Cq5fCRr8MYsd7ynYthTvBgku",
+      "ext": ".png",
+      "hash": "bdf6e90d",
+      "size": 104777,
+      "fs_path": "ui/journal/portraits/frog.png"
+    },
+    {
+      "uuid": "CqfeURfa1Gb7sGs6x4Rxbvth",
+      "ext": ".png",
+      "hash": "0584aff3",
+      "size": 14579,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/spotted_dove.png"
+    },
+    {
+      "uuid": "CrhiwVDX7tjjHw_Ucj0EM_Yz",
+      "ext": ".jpg",
+      "hash": "ce193cfd",
+      "size": 287296,
+      "fs_path": "ui/level-cards/clover_wood.jpg"
+    },
+    {
+      "uuid": "Cw0G0XjR7lLueBz_lZVJacGv",
+      "ext": ".png",
+      "hash": "3c5dd4d5",
+      "size": 1083,
+      "fs_path": "sprites/敌人/野兔.png"
+    },
+    {
+      "uuid": "CyRKwRNwLextm59iXwksGgJW",
+      "ext": ".json",
+      "hash": "bd111edf",
+      "size": 5862,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "ui/defeat.ui.json"
+    },
+    {
+      "uuid": "Czq9YffgIyKMMRwiV7bt56WA",
+      "ext": ".wav",
+      "hash": "6fdcf41a",
+      "size": 22316,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/deploy.wav"
+    },
+    {
+      "uuid": "D1N_ke9m1Nf1HPDA6zmCamRm",
+      "ext": ".png",
+      "hash": "501e6ddd",
+      "size": 15640,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/bagworm.png"
+    },
+    {
+      "uuid": "D1oFIfxTvNG8UaHvkCbN-OnV",
+      "ext": ".wav",
+      "hash": "87e7a03c",
+      "size": 10540,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/click.wav"
+    },
+    {
+      "uuid": "D4yHudWp5HPZTDtUFm26QUx3",
+      "ext": ".png",
+      "hash": "47c8b78b",
+      "size": 39171,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/mouse.png"
+    },
+    {
+      "uuid": "DD8SwRbtlWWxw6KWlxChQELC",
+      "ext": ".png",
+      "hash": "bab1509b",
+      "size": 537,
+      "fs_path": "ui/journal/tab-guards-on.png"
+    },
+    {
+      "uuid": "DF3aQcg_foR-BMJIDDiEwPsB",
+      "ext": ".png",
+      "hash": "4c4ee97d",
+      "size": 15577,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/chipmunk.png"
+    },
+    {
+      "uuid": "DGO_2ecrVeQUYKC7OvAseaT7",
+      "ext": ".png",
+      "hash": "4ad5df31",
+      "size": 44569,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/river_crab.png"
+    },
+    {
+      "uuid": "DGiheXB3tiHiMYTIQF6zjAR_",
+      "ext": ".wav",
+      "hash": "a85aa8ff",
+      "size": 29228,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/core.wav"
+    },
+    {
+      "uuid": "DSHBsT24y8sVVTY8W-Z1DVsj",
+      "ext": ".png",
+      "hash": "aa13bd39",
+      "size": 1241,
+      "fs_path": "sprites/敌人/甲虫.png"
+    },
+    {
+      "uuid": "DT5UoVjb3s91M981Grq20ZR6",
+      "ext": ".lua",
+      "hash": "68342d2a",
+      "size": 304,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/Art.lua"
+    },
+    {
+      "uuid": "DZzHYREfpEQzf9v4-RDrvUD9",
+      "ext": ".png",
+      "hash": "fbbed91e",
+      "size": 51195,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/water_snake.png"
+    },
+    {
+      "uuid": "De044WkN00bN-QfxuA0nMxFK",
+      "ext": ".lua",
+      "hash": "67decf92",
+      "size": 20644,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/Simulation.lua"
+    },
+    {
+      "uuid": "Df2faf0FYe4Kf1d03Uh836uo",
+      "ext": ".png",
+      "hash": "9cfa52b1",
+      "size": 42811,
+      "fs_path": "ui/journal/cards/boar.png"
+    },
+    {
+      "uuid": "Dh7VGQ9Ny9MV55Dto-bbttXy",
+      "ext": ".jpg",
+      "hash": "4867b71a",
+      "size": 254902,
+      "fs_path": "ui/level-cards/herd_crossing.jpg"
+    },
+    {
+      "uuid": "Dk434bNFhvxXg8icsGM2M-HS",
+      "ext": ".json",
+      "hash": "dba9f6c3",
+      "size": 499880,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "ui/battle-compact.ui.json"
+    },
+    {
+      "uuid": "Doyl0cOkyfwuYL3qrt553yTb",
+      "ext": ".png",
+      "hash": "86df83af",
+      "size": 34546,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/deer.png"
+    },
+    {
+      "uuid": "DqL9ma0NvFvYickjtYQQSm2H",
+      "ext": ".lua",
+      "hash": "5fd143eb",
+      "size": 1538,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/Config.lua"
+    },
+    {
+      "uuid": "DqRCEcLuq7R0L9AnmO8FTDV0",
+      "ext": ".png",
+      "hash": "3d2561d9",
+      "size": 42367,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/spotted_dove.png"
+    },
+    {
+      "uuid": "DsQn4WJPZHGhl41MtVc64gcK",
+      "ext": ".png",
+      "hash": "2fba5141",
+      "size": 956,
+      "fs_path": "sprites/敌人/蓑蛾幼虫.png"
+    },
+    {
+      "uuid": "DvoFcZoIETGo6C-_HBlBkdgm",
+      "ext": ".png",
+      "hash": "ae68bee0",
+      "size": 15722,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/meerkat.png"
+    },
+    {
+      "uuid": "E2V3GcrH6wgQ_SSb0RrUP43n",
+      "ext": ".png",
+      "hash": "0a1d48aa",
+      "size": 57437,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/woodpecker.png"
+    },
+    {
+      "uuid": "E2zyYUed539euNAncpJ2NLEs",
+      "ext": ".png",
+      "hash": "07497e43",
+      "size": 1276,
+      "fs_path": "sprites/防御塔/漏斗蛛.png"
+    },
+    {
+      "uuid": "E3I_uWnyucNl71lYMR9hKzlw",
+      "ext": ".lua",
+      "hash": "e2338c88",
+      "size": 2012,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/Art/Icons.lua"
+    },
+    {
+      "uuid": "E3llOeXa_NJs0NKq6KZC-qJ8",
+      "ext": ".png",
+      "hash": "d5c94f61",
+      "size": 73638,
+      "fs_path": "ui/journal/portraits/beetle.png"
+    },
+    {
+      "uuid": "E4dIOZaTGSMLBy2cMWsGc9G9",
+      "ext": ".jpg",
+      "hash": "539537d7",
+      "size": 190120,
+      "fs_path": "ui/level-cards/woodland_vista.jpg"
+    },
+    {
+      "uuid": "E8cIsaccHfOOzc0FqI898qUP",
+      "ext": ".lua",
+      "hash": "d44a554a",
+      "size": 10955,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/Journal.lua"
+    },
+    {
+      "uuid": "EB6cmS1mf-qbJ-ENh67DACzN",
+      "ext": ".png",
+      "hash": "5343714d",
+      "size": 17011,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/otter.png"
+    },
+    {
+      "uuid": "EIzfgX1IXFysovqHXh96wGmL",
+      "ext": ".lua",
+      "hash": "bee21788",
+      "size": 40526,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/View.lua"
+    },
+    {
+      "uuid": "EKQxSa-8mXMyxkKLXEkMeRu4",
+      "ext": ".png",
+      "hash": "a6e9886f",
+      "size": 36036,
+      "fs_path": "ui/journal/cards/lizard.png"
+    },
+    {
+      "uuid": "EMsL2XDs4NiIvJngm3FvCpPn",
+      "ext": ".lua",
+      "hash": "2bd9d1f8",
+      "size": 3050,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/RunSlots.lua"
+    },
+    {
+      "uuid": "ERxbcVjWY_CdYk9fRXMoBFmK",
+      "ext": ".wav",
+      "hash": "95c5942f",
+      "size": 40748,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/upgrade.wav"
+    },
+    {
+      "uuid": "ETj2QXsrd7q7a62xEKhIbhkR",
+      "ext": ".png",
+      "hash": "79d2c523",
+      "size": 12967,
+      "fs_path": "ui/journal/header.png"
+    },
+    {
+      "uuid": "EUr70X5EK5Npm0FlSMiE3r2i",
+      "ext": ".wav",
+      "hash": "b36ce311",
+      "size": 7724,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/hit.wav"
+    },
+    {
+      "uuid": "EWs1UbkaRipzSZA4KP5GPclk",
+      "ext": ".lua",
+      "hash": "5f5966bf",
+      "size": 14730,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/TitleMenu.lua"
+    },
+    {
+      "uuid": "EXIjSZ0bZ9xR6dithcS0Qqij",
+      "ext": ".png",
+      "hash": "343e753f",
+      "size": 54071,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/long_eared_bat.png"
+    },
+    {
+      "uuid": "EdAQGTemC2Ne-7WIi9DqujET",
+      "ext": ".wav",
+      "hash": "40f1c4af",
+      "size": 21164,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/water.wav"
+    },
+    {
+      "uuid": "EiUQiSb_86hcZBrNwa-ymt6W",
+      "ext": ".png",
+      "hash": "731b9dad",
+      "size": 1100,
+      "fs_path": "sprites/防御塔/大斑啄木鸟.png"
+    },
+    {
+      "uuid": "EjF_WR7qLnasE4I_pvOhsyJp",
+      "ext": ".png",
+      "hash": "c09e228e",
+      "size": 51356,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/otter.png"
+    },
+    {
+      "uuid": "EkrJoVc8d7mJZ13YXsHII4ll",
+      "ext": ".json",
+      "hash": "e3b817e8",
+      "size": 5967,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "ui/help.ui.json"
+    },
+    {
+      "uuid": "ErkNCXOgy9ynC272CcNAcWpi",
+      "ext": ".png",
+      "hash": "74df4934",
+      "size": 60837,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/cricket.png"
+    },
+    {
+      "uuid": "ExFCYYLEbrugBBruIaPTyr-W",
+      "ext": ".png",
+      "hash": "20c30fd6",
+      "size": 1320,
+      "fs_path": "sprites/防御塔/长耳蝠.png"
+    },
+    {
+      "uuid": "F0CmqV0RpNNOE_CRgS0kW8BE",
+      "ext": ".png",
+      "hash": "38ab0d42",
+      "size": 50599,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/tiger.png"
+    },
+    {
+      "uuid": "F0IpuWG8VLt6Zq5OT_fUeIic",
+      "ext": ".ttf",
+      "hash": "5abdfda5",
+      "size": 6908552,
+      "fs_path": "ui/title/FusionPixel-12px-Mono-zh_hans.ttf"
+    },
+    {
+      "uuid": "F23zsb5PalZgrLsCP1-uNX1z",
+      "ext": ".lua",
+      "hash": "db4a3e8f",
+      "size": 8061,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/EnemySkills.lua"
+    },
+    {
+      "uuid": "F31yETKPP_TlEZhhqF1Rji68",
+      "ext": ".wav",
+      "hash": "98ca0920",
+      "size": 3372,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/peck.wav"
+    },
+    {
+      "uuid": "F5kRYVqzGlpBJsNmbGYptTvo",
+      "ext": ".png",
+      "hash": "4e72c565",
+      "size": 47731,
+      "fs_path": "ui/journal/portraits/rabbit.png"
+    },
+    {
+      "uuid": "FBMBsUOAwIb47v8lHrOeFypt",
+      "ext": ".jpg",
+      "hash": "a9190081",
+      "size": 286628,
+      "fs_path": "ui/level-cards/acorn_ridge.jpg"
+    },
+    {
+      "uuid": "FGJ5YZXT-WrRehefcNGpur_X",
+      "ext": ".png",
+      "hash": "e89db0bf",
+      "size": 1111,
+      "fs_path": "sprites/防御塔/青蛙.png"
+    },
+    {
+      "uuid": "FHiUsZaX5QO9Q15XBQnYL1Cj",
+      "ext": ".lua",
+      "hash": "d67d7846",
+      "size": 9257,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/LevelSelect.lua"
+    },
+    {
+      "uuid": "FIrFefchVGn8tptRm3VFT_Bu",
+      "ext": ".png",
+      "hash": "675ec652",
+      "size": 50823,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/moth.png"
+    },
+    {
+      "uuid": "FQaLcetfsWqOAG_Wh8J3FbY8",
+      "ext": ".png",
+      "hash": "b0a45446",
+      "size": 43008,
+      "fs_path": "ui/journal/cards/ant.png"
+    },
+    {
+      "uuid": "FR-DWZLYDg-Bp-vHs0Da_pgR",
+      "ext": ".png",
+      "hash": "66a228bc",
+      "size": 17515,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/moth.png"
+    },
+    {
+      "uuid": "FRA8ueqhsrevSx5F6Rvjc26K",
+      "ext": ".jpg",
+      "hash": "d95b9aa9",
+      "size": 168243,
+      "fs_path": "ui/level-cards/valley_pass.jpg"
+    },
+    {
+      "uuid": "FRVteS3XWpACWA7kuyr8mWbg",
+      "ext": ".ogg",
+      "hash": "b5a68b89",
+      "size": 527780,
+      "fs_path": "audio/music/lost.ogg"
+    },
+    {
+      "uuid": "FRuiAXeje6Sd2eMoigoKEYoh",
+      "ext": ".png",
+      "hash": "43b41f82",
+      "size": 1364,
+      "fs_path": "sprites/敌人/野水牛.png"
+    },
+    {
+      "uuid": "FUEQSQCW4FL-L9S60ip9aRcG",
+      "ext": ".lua",
+      "hash": "3ec9420a",
+      "size": 12981,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/Art/Map.lua"
+    },
+    {
+      "uuid": "FWStSVTC9-JMsbM-JcHwJcHy",
+      "ext": ".png",
+      "hash": "fd58f1db",
+      "size": 1461,
+      "fs_path": "sprites/敌人/野猪.png"
+    },
+    {
+      "uuid": "FY86-dxN6efknQljiBaR-AVJ",
+      "ext": ".png",
+      "hash": "e741f234",
+      "size": 54231,
+      "fs_path": "ui/journal/cards/fox.png"
+    },
+    {
+      "uuid": "FYjiGReuEAF_0AjN6s09-Gux",
+      "ext": ".png",
+      "hash": "52757cc5",
+      "size": 14540,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/aphid.png"
+    },
+    {
+      "uuid": "Fi4lMb5QSFLm4WSJcK0ze4vm",
+      "ext": ".png",
+      "hash": "b51d5e36",
+      "size": 138570,
+      "fs_path": "ui/journal/paper.png"
+    },
+    {
+      "uuid": "Fj_A0US_3uqxTc9lNs2H2N35",
+      "ext": ".png",
+      "hash": "8a9bd502",
+      "size": 14796,
+      "fs_path": "ui/level-cards/lock.png"
+    },
+    {
+      "uuid": "FlyLgXnCQc1lAd6FayOHqM75",
+      "ext": ".png",
+      "hash": "163f7659",
+      "size": 1462,
+      "fs_path": "ui/journal/card-on.png"
+    },
+    {
+      "uuid": "Fmv40eQ81nJ_Sj2GkR5Za45K",
+      "ext": ".png",
+      "hash": "cdfebfa1",
+      "size": 5372,
+      "fs_path": "ui/journal/dossier.png"
+    },
+    {
+      "uuid": "FnTjObnZAAM5gukpolpw40du",
+      "ext": ".png",
+      "hash": "393e68f7",
+      "size": 1148,
+      "fs_path": "sprites/防御塔/孟加拉虎.png"
+    },
+    {
+      "uuid": "FngQ-Y9bDOMPZHRS3JfLRdGC",
+      "ext": ".png",
+      "hash": "c01ab988",
+      "size": 149385,
+      "fs_path": "ui/journal/portraits/owl.png"
+    },
+    {
+      "uuid": "Fv3BkY0sueTIUjoXs_kbL1jS",
+      "ext": ".png",
+      "hash": "1d20e57e",
+      "size": 18815,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/weasel.png"
+    },
+    {
+      "uuid": "G6rmueMeViykksv_dE-KDaTw",
+      "ext": ".png",
+      "hash": "ad0f65b3",
+      "size": 61288,
+      "fs_path": "ui/journal/portraits/mouse.png"
+    },
+    {
+      "uuid": "G9Q_uZb4gq-MkKSF-6NSoRBl",
+      "ext": ".json",
+      "hash": "fac1204a",
+      "size": 1911,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "ui/templates/incoming-boar.ui.json"
+    },
+    {
+      "uuid": "GD1DMTpnfJO9SJc9JqSmDKoX",
+      "ext": ".json",
+      "hash": "20ec2d70",
+      "size": 499574,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "ui/battle.ui.json"
+    },
+    {
+      "uuid": "GDHBcbMakeC0r3bDo61vZuEs",
+      "ext": ".lua",
+      "hash": "5527eeba",
+      "size": 11460,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/RunSnapshot.lua"
+    },
+    {
+      "uuid": "GF7cCTfCFSLENCzjViwHoQYC",
+      "ext": ".png",
+      "hash": "279c58cb",
+      "size": 912,
+      "fs_path": "sprites/敌人/蚜虫.png"
+    },
+    {
+      "uuid": "GHPR6U87eJr8_ZWtE_s9WXt6",
+      "ext": ".png",
+      "hash": "9b889b7b",
+      "size": 1053,
+      "fs_path": "sprites/防御塔/鳄龟.png"
+    },
+    {
+      "uuid": "GKPWwZ3iNV-vRl-AiwsNRVYI",
+      "ext": ".png",
+      "hash": "c6fcf335",
+      "size": 159087,
+      "fs_path": "ui/journal/portraits/wolf.png"
+    },
+    {
+      "uuid": "GMJJEUs0piiYJwgIcRwMpItq",
+      "ext": ".png",
+      "hash": "cb8ddc21",
+      "size": 1148,
+      "fs_path": "sprites/敌人/花栗鼠.png"
+    },
+    {
+      "uuid": "GMMlITngbe6BfGA8oF2tmjoZ",
+      "ext": ".png",
+      "hash": "f6a53fc9",
+      "size": 88695,
+      "fs_path": "ui/journal/portraits/hedgehog.png"
+    },
+    {
+      "uuid": "GQNowd5HP7tnVtRDxCaH7m7D",
+      "ext": ".png",
+      "hash": "59174ff8",
+      "size": 1150,
+      "fs_path": "sprites/敌人/蜥蜴.png"
+    },
+    {
+      "uuid": "GRI5wTnuUxv8aYDa1Jm-qXcq",
+      "ext": ".png",
+      "hash": "e4fc08cf",
+      "size": 1391,
+      "fs_path": "sprites/防御塔/螳螂.png"
+    },
+    {
+      "uuid": "GRMzuRQHWUiWu3wOQTW8735m",
+      "ext": ".png",
+      "hash": "5465c6b5",
+      "size": 378,
+      "fs_path": "ui/guardian-lock.png"
+    },
+    {
+      "uuid": "GVTRKUYulG3VdWCCbUvwJ81_",
+      "ext": ".png",
+      "hash": "6f0c1e7c",
+      "size": 17909,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/snapping_turtle.png"
+    },
+    {
+      "uuid": "GYMJ0Ytcj_0-jKoH4bMOiby5",
+      "ext": ".png",
+      "hash": "b1076d1d",
+      "size": 51525,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/scorpion.png"
+    },
+    {
+      "uuid": "GYbMUYK6UJf5TUqoYQMKQVop",
+      "ext": ".png",
+      "hash": "f05c2d79",
+      "size": 40794,
+      "fs_path": "ui/journal/cards/rabbit.png"
+    },
+    {
+      "uuid": "GZVkGZRwaBB-H_a84nyuVPCl",
+      "ext": ".png",
+      "hash": "44dba806",
+      "size": 512472,
+      "fs_path": "ui/journal/meadow.png"
+    },
+    {
+      "uuid": "GgmCoTY9jLslZrZINfFvFLlQ",
+      "ext": ".png",
+      "hash": "8db3fba7",
+      "size": 946,
+      "fs_path": "sprites/防御塔/七星瓢虫.png"
+    },
+    {
+      "uuid": "Gh8OUUTn2gBagZiDZmhrADw4",
+      "ext": ".png",
+      "hash": "70236174",
+      "size": 1290,
+      "fs_path": "sprites/防御塔/猫头鹰.png"
+    },
+    {
+      "uuid": "GhY2kSXDqiQk5boDEjAjD37s",
+      "ext": ".png",
+      "hash": "e1113349",
+      "size": 1343,
+      "fs_path": "ui/journal/card.png"
+    },
+    {
+      "uuid": "Ghkf6cXoP_Lk-LIvevMJmqfD",
+      "ext": ".png",
+      "hash": "66ce0303",
+      "size": 1031,
+      "fs_path": "sprites/敌人/珠颈斑鸠.png"
+    },
+    {
+      "uuid": "GiDxybH41Yp1PENK0_rygDs0",
+      "ext": ".png",
+      "hash": "5ff96b8e",
+      "size": 906,
+      "fs_path": "sprites/防御塔/黄鼬.png"
+    },
+    {
+      "uuid": "GmweeQb9STrQc1niUklqYZSn",
+      "ext": ".png",
+      "hash": "f0172631",
+      "size": 20357,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/funnel_spider.png"
+    },
+    {
+      "uuid": "GpCbEbJlrSlvGuBlokcTpm1j",
+      "ext": ".png",
+      "hash": "dc8c5a47",
+      "size": 51272,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/sparrowhawk.png"
+    },
+    {
+      "uuid": "GpGoiaRTmlNsSMi1WGlZ2Taw",
+      "ext": ".json",
+      "hash": "82e0a33f",
+      "size": 47,
+      "groups": [
+        "#config",
+        "default",
+        "#blocking"
+      ],
+      "refs": [
+        "BgCviebFkuFhKjMsq6Cjz4K1"
+      ],
+      "fs_path": "settings.json"
+    },
+    {
+      "uuid": "GpZYeZ10Snk7JNvQx920aMdU",
+      "ext": ".png",
+      "hash": "7ffffd31",
+      "size": 1233,
+      "fs_path": "sprites/敌人/沙蝎.png"
+    },
+    {
+      "uuid": "GsAhcXlkWAgS43HMTUr3LCDQ",
+      "ext": ".png",
+      "hash": "a351b97b",
+      "size": 15027,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/sparrowhawk.png"
+    },
+    {
+      "uuid": "GuB8AfE6Vm0dYOkV8G7ZHj73",
+      "ext": ".png",
+      "hash": "8955a9cb",
+      "size": 57710,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/weasel.png"
+    },
+    {
+      "uuid": "Gv5LoWbdoecm14JKI_9p-Kdr",
+      "ext": ".png",
+      "hash": "8c5976f1",
+      "size": 46042,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/buffalo.png"
+    },
+    {
+      "uuid": "GwLfKYMlJGJupONfmo92t1ym",
+      "ext": ".json",
+      "hash": "4525acce",
+      "size": 2123,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "ui/templates/incoming-rabbit.ui.json"
+    },
+    {
+      "uuid": "GzKHcZGiacq-BwQMSuH4GScn",
+      "ext": ".png",
+      "hash": "072317c0",
+      "size": 503,
+      "fs_path": "ui/journal/tab-guards.png"
+    },
+    {
+      "uuid": "Gz_bYZ9n5c6yykFwCLEZJNoW",
+      "ext": ".png",
+      "hash": "9361511c",
+      "size": 58371,
+      "fs_path": "ui/journal/cards/frog.png"
+    },
+    {
+      "uuid": "H-uFiTsTlTNU-mN5zCTHrSfk",
+      "ext": ".wav",
+      "hash": "1764f6f0",
+      "size": 20524,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/wing.wav"
+    },
+    {
+      "uuid": "H1ffCXrbb2B-XyDB6beIBzPd",
+      "ext": ".wav",
+      "hash": "e2b509d0",
+      "size": 27692,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/wave_clear.wav"
+    },
+    {
+      "uuid": "H7WqyUKUvFxrxejgBBCK2i6D",
+      "ext": ".png",
+      "hash": "bf33dc1d",
+      "size": 41863,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/ladybug.png"
+    },
+    {
+      "uuid": "H9D3yQxqLv6mY1bA5QFdn17w",
+      "ext": ".wav",
+      "hash": "88790570",
+      "size": 15404,
+      "groups": [
+        "default",
+        "game_audio"
+      ],
+      "fs_path": "audio/fx/tongue.wav"
+    },
+    {
+      "uuid": "HAB_qQRw3xKXgNslaO4tMYCn",
+      "ext": ".png",
+      "hash": "2cdda784",
+      "size": 46751,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/chipmunk.png"
+    },
+    {
+      "uuid": "HECfoUfrzb3oyNhelnKG8jrz",
+      "ext": ".lua",
+      "hash": "d65401e2",
+      "size": 6684,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "Game/GuardianCombat.lua"
+    },
+    {
+      "uuid": "HNXsYTmBtEKcZt5149mVb2hM",
+      "ext": ".png",
+      "hash": "0e0e464f",
+      "size": 15835,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/ladybug.png"
+    },
+    {
+      "uuid": "HPH1WcPonme30aKOTSS7u1C_",
+      "ext": ".png",
+      "hash": "830b2b70",
+      "size": 68209,
+      "fs_path": "ui/journal/portraits/fox.png"
+    },
+    {
+      "uuid": "HT0cqaU6QIeyKSL8im3u8YJb",
+      "ext": ".png",
+      "hash": "16bc968d",
+      "size": 55578,
+      "fs_path": "ui/journal/cards/wolf.png"
+    },
+    {
+      "uuid": "HZO2MTj0iOwc_1vPHTBneR7P",
+      "ext": ".png",
+      "hash": "f80f808a",
+      "size": 66839,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/funnel_spider.png"
+    },
+    {
+      "uuid": "Ha952Z0oToXQobzuUy1zqI89",
+      "ext": ".png",
+      "hash": "8b593aaf",
+      "size": 62468,
+      "fs_path": "ui/journal/portraits/ant.png"
+    },
+    {
+      "uuid": "Haat0a9yNj3h_Vv64porORQ_",
+      "ext": ".lua",
+      "hash": "a62b7f4c",
+      "size": 6246,
+      "groups": [
+        "default",
+        "#blocking"
+      ],
+      "fs_path": "main.lua"
+    },
+    {
+      "uuid": "HcOcYXBP_H2C0E4LRH4WB9T4",
+      "ext": ".png",
+      "hash": "54ba3ac0",
+      "size": 725,
+      "fs_path": "ui/journal/back.png"
+    },
+    {
+      "uuid": "Hd6baZ9lYCXCkB-FtHJoznvX",
+      "ext": ".jpg",
+      "hash": "60e1fdf4",
+      "size": 296522,
+      "fs_path": "ui/level-cards/reed_causeway.jpg"
+    },
+    {
+      "uuid": "HdJaofSj01XSxYVxMCJhtrDo",
+      "ext": ".png",
+      "hash": "278f1f38",
+      "size": 895,
+      "fs_path": "ui/journal/tab-enemies.png"
+    },
+    {
+      "uuid": "HfTRyfhO6ZdNo-3z9EOVTby8",
+      "ext": ".png",
+      "hash": "d8391a10",
+      "size": 44448,
+      "fs_path": "ui/journal/cards/beetle.png"
+    },
+    {
+      "uuid": "Hfp7men5fe4aQZdUkQwIzSQL",
+      "ext": ".png",
+      "hash": "6928c599",
+      "size": 1390,
+      "fs_path": "sprites/敌人/蝗虫.png"
+    },
+    {
+      "uuid": "HgKe-X_pqPTBrBvV9p2hVYKA",
+      "ext": ".png",
+      "hash": "58bad8e1",
+      "size": 16804,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/cards/long_eared_bat.png"
+    },
+    {
+      "uuid": "Hh7i2c-23LBFQFlB00Hqv7Zq",
+      "ext": ".png",
+      "hash": "d767f611",
+      "size": 45816,
+      "groups": [
+        "default",
+        "journal_cards"
+      ],
+      "fs_path": "ui/journal/portraits/snapping_turtle.png"
+    },
+    {
+      "uuid": "Hjyj0cRd0_ylw5wwjxlBK0AX",
+      "ext": ".png",
+      "hash": "1b1c692e",
+      "size": 40739,
+      "fs_path": "ui/journal/cards/mantis.png"
+    },
+    {
+      "uuid": "HldsSQ_735AB2Hm710Wk59kZ",
+      "ext": ".png",
+      "hash": "a79516e3",
+      "size": 1417,
+      "fs_path": "sprites/防御塔/赤狐.png"
+    },
+    {
+      "uuid": "Hm3P-ato3sU3SyWmoxPq3C1d",
+      "ext": ".png",
+      "hash": "386e2849",
+      "size": 64717,
+      "fs_path": "ui/journal/cards/owl.png"
+    }
+  ],
+  "metadata": {
+    "total_files": 193,
+    "local_files": 192,
+    "remote_files": 1,
+    "total_size": 20206642,
+    "preload_files": 62,
+    "preload_size": 2452482,
+    "groups": {
+      "#blocking": {
+        "files": 36,
+        "size": 1238221
+      },
+      "default": {
+        "files": 192,
+        "size": 20206642
+      },
+      "journal_cards": {
+        "files": 43,
+        "size": 1456832
+      },
+      "game_audio": {
+        "files": 18,
+        "size": 995603
+      },
+      "#config": {
+        "files": 1,
+        "size": 47
+      }
+    }
+  },
+  "assets_pak": 0
+}

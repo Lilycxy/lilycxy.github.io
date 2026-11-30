@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#294535">
+  <title>食物链防线</title>
+  <link rel="icon" href="./game/assets/HldsSQ_735AB2Hm710Wk59kZ-a79516e3.png">
+  <style>
+    * { box-sizing: border-box }
+    html, body { margin: 0; width: 100%; height: 100%; background: #294535 }
+    canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none }
+    #loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center;
+      padding: 1.5rem; text-align: center; background: #294535; color: #fff3ce;
+      font-family: system-ui, sans-serif }
+    #loading[hidden], [hidden] { display: none }
+    #loading img { width: 5rem; height: 5rem; object-fit: contain; image-rendering: pixelated }
+    h1 { margin: .6rem 0 .2rem; font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: .06em }
+    p { margin: .6rem 0; line-height: 1.6 }
+    progress { width: 9rem; height: .45rem; accent-color: #f4c348; margin: .5rem }
+    button { margin-top: .6rem; padding: .6rem 1.5rem; font: inherit; color: #294535;
+      border: 0; border-radius: .3rem; background: #ffe2a2; cursor: pointer }
+    .rotate { display: none }
+    @media (orientation: portrait) and (pointer: coarse) { .rotate { display: block } }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="食物链防线游戏画面"></canvas>
+  <main id="loading">
+    <img src="./game/assets/HldsSQ_735AB2Hm710Wk59kZ-a79516e3.png" alt="">
+    <h1>食物链防线</h1>
+    <p id="status" role="status">正在准备游戏…</p>
+    <progress aria-label="游戏加载中"></progress>
+    <p class="rotate">将手机横过来，可看清整片战场。</p>
+    <button id="retry" hidden>重新加载</button>
+    <noscript>请在浏览器中启用 JavaScript 以开始游戏。</noscript>
+  </main>
+  <script>
+    "use strict";
+    const loading = document.getElementById("loading");
+    const statusText = document.getElementById("status");
+    const retry = document.getElementById("retry");
+    const base = new URL("./", location.href);
+    retry.addEventListener("click", () => location.reload());
+
+    function showError(message) {
+      loading.hidden = false;
+      statusText.textContent = message;
+      loading.querySelector("progress").hidden = true;
+      retry.hidden = false;
+    }
+
+    function gameLog(line) {
+      console.log(line);
+      if (retry.hidden === false) return;
+      if (line.includes("[食物链]")) {
+        loading.hidden = true;
+        document.getElementById("canvas").focus({ preventScroll: true });
+      } else if (line.includes("executing step") && line.includes("DownloadInitialPackage")) {
+        statusText.textContent = "正在加载引擎资源…";
+      } else if (line.includes("executing step") && line.includes("LoadPreloadResources")) {
+        statusText.textContent = "正在加载关卡与守卫…";
+      }
+    }
+
+    async function start() {
+      if (location.protocol === "file:") throw Error("请通过本地 HTTP 服务或 HTTPS 站点打开本游戏。");
+      if (!window.crossOriginIsolated) {
+        if (!window.isSecureContext || !navigator.serviceWorker) {
+          throw Error("请用支持 WebAssembly 的浏览器，通过 HTTPS 或 localhost 打开游戏。");
+        }
+        const workerURL = new URL("isolation.js", base);
+        if (navigator.serviceWorker.controller?.scriptURL === workerURL.href) {
+          throw Error("浏览器未能启用游戏所需的跨源隔离。请在独立标签页中打开游戏。");
+        }
+        await navigator.serviceWorker.register(workerURL);
+        await navigator.serviceWorker.ready;
+        location.reload();
+        return;
+      }
+
+      statusText.textContent = "正在启动游戏引擎…";
+      const canvas = document.getElementById("canvas");
+      canvas.width = Math.round(innerWidth * devicePixelRatio);
+      canvas.height = Math.round(innerHeight * devicePixelRatio);
+      window.Module = {
+        canvas,
+        print: gameLog,
+        printErr(line) {
+          console.error(line);
+          if (/BootstrapPipeline.*failed|Failed to execute.*script|failed to asynchronously prepare wasm/i.test(line)) {
+            showError("游戏资源加载失败，请检查网络后重试。");
+          }
+        },
+        onAbort() { showError("游戏引擎已中断，请重新加载。"); },
+        onExit() { showError("游戏已退出。"); }
+      };
+
+      // This release of UrhoX reads its launch arguments from the document URL as the script loads.
+      // Pass only this site's fixed game directory, then restore its shareable URL.
+      const publicURL = location.href;
+      const gameURL = new URL("game/", base);
+      const launchURL = new URL(location.pathname, location.origin);
+      launchURL.search = "?-game_url=" + gameURL.href + "&-skip_login&-rendertype=webgl&-p=CoreData;Data;Res&-w&-log=info";
+      history.replaceState(history.state, "", launchURL);
+      const script = document.createElement("script");
+      script.src = new URL("UrhoXRuntime.js", base);
+      script.onload = () => history.replaceState(history.state, "", publicURL);
+      script.onerror = () => {
+        history.replaceState(history.state, "", publicURL);
+        showError("无法加载游戏引擎，请重新加载。");
+      };
+      document.head.append(script);
+    }
+    start().catch(error => showError(error.message));
+  </script>
+</body>
+</html>

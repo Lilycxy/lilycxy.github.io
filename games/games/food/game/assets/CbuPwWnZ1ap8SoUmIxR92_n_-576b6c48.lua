@@ -1,0 +1,43 @@
+-- 明确写出资源路径，供 Maker 打包器追踪图鉴插画。新角色也可先使用战场精灵。
+---@type table<string, {card:string, portrait:string}?>
+local illustrations = {
+    frog = { card = "ui/journal/cards/frog.png", portrait = "ui/journal/portraits/frog.png" },
+    fox = { card = "ui/journal/cards/fox.png", portrait = "ui/journal/portraits/fox.png" },
+    owl = { card = "ui/journal/cards/owl.png", portrait = "ui/journal/portraits/owl.png" },
+    wolf = { card = "ui/journal/cards/wolf.png", portrait = "ui/journal/portraits/wolf.png" },
+    mantis = { card = "ui/journal/cards/mantis.png", portrait = "ui/journal/portraits/mantis.png" },
+    hedgehog = { card = "ui/journal/cards/hedgehog.png", portrait = "ui/journal/portraits/hedgehog.png" },
+    lynx = { card = "ui/journal/cards/lynx.png", portrait = "ui/journal/portraits/lynx.png" },
+    egret = { card = "ui/journal/cards/egret.png", portrait = "ui/journal/portraits/egret.png" },
+    ladybug = { card = "ui/journal/cards/ladybug.png", portrait = "ui/journal/portraits/ladybug.png" },
+    woodpecker = { card = "ui/journal/cards/woodpecker.png", portrait = "ui/journal/portraits/woodpecker.png" },
+    long_eared_bat = { card = "ui/journal/cards/long_eared_bat.png", portrait = "ui/journal/portraits/long_eared_bat.png" },
+    funnel_spider = { card = "ui/journal/cards/funnel_spider.png", portrait = "ui/journal/portraits/funnel_spider.png" },
+    otter = { card = "ui/journal/cards/otter.png", portrait = "ui/journal/portraits/otter.png" },
+    snapping_turtle = { card = "ui/journal/cards/snapping_turtle.png", portrait = "ui/journal/portraits/snapping_turtle.png" },
+    weasel = { card = "ui/journal/cards/weasel.png", portrait = "ui/journal/portraits/weasel.png" },
+    sparrowhawk = { card = "ui/journal/cards/sparrowhawk.png", portrait = "ui/journal/portraits/sparrowhawk.png" },
+    meerkat = { card = "ui/journal/cards/meerkat.png", portrait = "ui/journal/portraits/meerkat.png" },
+    tiger = { card = "ui/journal/cards/tiger.png", portrait = "ui/journal/portraits/tiger.png" },
+
+    ant = { card = "ui/journal/cards/ant.png", portrait = "ui/journal/portraits/ant.png" },
+    rabbit = { card = "ui/journal/cards/rabbit.png", portrait = "ui/journal/portraits/rabbit.png" },
+    mouse = { card = "ui/journal/cards/mouse.png", portrait = "ui/journal/portraits/mouse.png" },
+    boar = { card = "ui/journal/cards/boar.png", portrait = "ui/journal/portraits/boar.png" },
+    locust = { card = "ui/journal/cards/locust.png", portrait = "ui/journal/portraits/locust.png" },
+    beetle = { card = "ui/journal/cards/beetle.png", portrait = "ui/journal/portraits/beetle.png" },
+    lizard = { card = "ui/journal/cards/lizard.png", portrait = "ui/journal/portraits/lizard.png" },
+    deer = { card = "ui/journal/cards/deer.png", portrait = "ui/journal/portraits/deer.png" },
+    aphid = { card = "ui/journal/cards/aphid.png", portrait = "ui/journal/portraits/aphid.png" },
+    bagworm = { card = "ui/journal/cards/bagworm.png", portrait = "ui/journal/portraits/bagworm.png" },
+    moth = { card = "ui/journal/cards/moth.png", portrait = "ui/journal/portraits/moth.png" },
+    cricket = { card = "ui/journal/cards/cricket.png", portrait = "ui/journal/portraits/cricket.png" },
+    river_crab = { card = "ui/journal/cards/river_crab.png", portrait = "ui/journal/portraits/river_crab.png" },
+    water_snake = { card = "ui/journal/cards/water_snake.png", portrait = "ui/journal/portraits/water_snake.png" },
+    chipmunk = { card = "ui/journal/cards/chipmunk.png", portrait = "ui/journal/portraits/chipmunk.png" },
+    spotted_dove = { card = "ui/journal/cards/spotted_dove.png", portrait = "ui/journal/portraits/spotted_dove.png" },
+    scorpion = { card = "ui/journal/cards/scorpion.png", portrait = "ui/journal/portraits/scorpion.png" },
+    buffalo = { card = "ui/journal/cards/buffalo.png", portrait = "ui/journal/portraits/buffalo.png" },
+}
+
+return illustrations

@@ -1,0 +1,77 @@
+{
+  "type": "Panel",
+  "borderRadius": 10,
+  "id": "pauseOverlay",
+  "backgroundColor": "#F1F5E09B",
+  "bottom": 0,
+  "justifyContent": "center",
+  "position": "absolute",
+  "left": 0,
+  "top": 0,
+  "right": 0,
+  "alignItems": "center",
+  "children": [
+    {
+      "gap": 12,
+      "backgroundColor": "#FFF7DA",
+      "borderRadius": 0,
+      "alignItems": "center",
+      "type": "Panel",
+      "padding": 24,
+      "children": [
+        {
+          "type": "Label",
+          "verticalAlign": "middle",
+          "textAlign": "left",
+          "text": "林间小憩",
+          "pointerEvents": "none",
+          "fontSize": 25,
+          "fontFamily": "sans",
+          "fontWeight": "bold",
+          "fontColor": "#35694C",
+          "lineHeight": 1.25,
+          "flexShrink": 1,
+          "maxWidth": "100%"
+        },
+        {
+          "type": "Label",
+          "verticalAlign": "middle",
+          "text": "战斗已暂停，让自然歇一会儿。",
+          "pointerEvents": "none",
+          "fontSize": 12,
+          "fontFamily": "sans",
+          "textAlign": "left",
+          "fontColor": "#546651",
+          "lineHeight": 1.25,
+          "flexShrink": 1,
+          "maxWidth": "100%"
+        },
+        {
+          "backgroundColor": "#35694C",
+          "text": "继续守护",
+          "fontSize": 12,
+          "pressedBorderWidth": 0,
+          "borderWidth": 0,
+          "width": 160,
+          "type": "Button",
+          "pressedBackgroundColor": "#28553C",
+          "height": 38,
+          "borderColor": "#00000026",
+          "borderRadius": 0,
+          "pressedPadding": 0,
+          "textColor": "#FFF7DA",
+          "hoverBackgroundColor": "#417A57",
+          "fontWeight": "bold",
+          "flexShrink": 0,
+          "disabledTextColor": "#8B9A81",
+          "disabledBackgroundColor": "#35694C",
+          "fontFamily": "sans",
+          "paddingHorizontal": 12,
+          "paddingVertical": 0,
+          "id": "resumeButton"
+        }
+      ]
+    }
+  ],
+  "exportState": "暂停时显示；四边贴合地图面板，不遮挡侧栏或卡组。"
+}

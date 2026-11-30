@@ -1,0 +1,730 @@
+{
+  "version": 1,
+  "levels": [
+    {
+      "id": "meadow",
+      "name": "晨光草甸",
+      "initialEnergy": 370,
+      "coreHp": 20,
+      "maxGuardians": 10,
+      "brushImmuneEnemies": [
+        "ant"
+      ],
+      "waves": [
+        {
+          "name": "草丛的动静",
+          "kinds": [
+            "ant"
+          ],
+          "count": 10,
+          "gap": 1.5
+        },
+        {
+          "name": "兔群来访",
+          "kinds": [
+            "rabbit",
+            "ant",
+            "rabbit"
+          ],
+          "count": 13,
+          "gap": 1.35
+        }
+      ],
+      "ground": [
+        "TT.T.T..TT.R...TT.",
+        "T.T.~T...T..T.....",
+        "..~~............TR",
+        "....C...~~.CT..~~.",
+        ".T..TT...T.......T",
+        ".CT...C.R.........",
+        "............~~C.T.",
+        "T....~~..TR..~...T",
+        ".TTTR...T.....TT.."
+      ],
+      "route": [
+        "..................",
+        "..............###S",
+        ".......####...#...",
+        "G###...#..#...#...",
+        "...#...#..#...#...",
+        "...#...#..#####...",
+        "...#####..........",
+        "..................",
+        ".................."
+      ],
+      "effects": {
+        "brush": [],
+        "quicksand": []
+      }
+    },
+    {
+      "id": "sand_bend",
+      "name": "沙径浅湾",
+      "ground": [
+        "T..~~~..TT",
+        "..C..T....",
+        ".TT.....~.",
+        ".......R..",
+        "T...C..~~T"
+      ],
+      "route": [
+        "..........",
+        ".....####S",
+        ".....#....",
+        "G#####....",
+        ".........."
+      ],
+      "effects": {
+        "brush": [
+          [
+            8,
+            2
+          ],
+          [
+            7,
+            2
+          ]
+        ],
+        "quicksand": [
+          [
+            7,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ]
+        ]
+      },
+      "initialEnergy": 245,
+      "coreHp": 15,
+      "maxGuardians": 4,
+      "brushImmuneEnemies": [
+        "ant",
+        "beetle"
+      ],
+      "waves": [
+        {
+          "name": "田间快跑",
+          "kinds": [
+            "mouse",
+            "ant",
+            "mouse",
+            "rabbit"
+          ],
+          "count": 8,
+          "gap": 1.3
+        },
+        {
+          "name": "野猪过湾",
+          "kinds": [
+            "boar",
+            "rabbit",
+            "ant",
+            "mouse"
+          ],
+          "count": 8,
+          "gap": 1.45
+        },
+        {
+          "name": "浅湾迁徙",
+          "kinds": [
+            "rabbit",
+            "mouse",
+            "ant",
+            "boar",
+            "mouse"
+          ],
+          "count": 13,
+          "gap": 1.12
+        }
+      ]
+    },
+    {
+      "id": "chirping_grove",
+      "name": "虫鸣林地",
+      "initialEnergy": 310,
+      "coreHp": 18,
+      "maxGuardians": 6,
+      "brushImmuneEnemies": [
+        "ant"
+      ],
+      "waves": [
+        {
+          "name": "蝗虫越林",
+          "kinds": [
+            "locust",
+            "ant",
+            "locust",
+            "rabbit"
+          ],
+          "count": 11,
+          "gap": 1.18
+        },
+        {
+          "name": "硬壳甲虫",
+          "kinds": [
+            "beetle",
+            "mouse",
+            "ant",
+            "locust"
+          ],
+          "count": 11,
+          "gap": 1.2
+        },
+        {
+          "name": "林间足迹",
+          "kinds": [
+            "boar",
+            "rabbit",
+            "mouse",
+            "beetle",
+            "locust"
+          ],
+          "count": 14,
+          "gap": 1.08
+        },
+        {
+          "name": "虫鸣合流",
+          "kinds": [
+            "ant",
+            "locust",
+            "beetle",
+            "rabbit",
+            "mouse",
+            "boar"
+          ],
+          "count": 18,
+          "gap": 0.97
+        }
+      ],
+      "ground": [
+        "TTT..TTTT.TT.~~.",
+        "TTRTTTT.T.T.~~..",
+        "T.T....TT.......",
+        "~~.......R..TT.T",
+        "~....C...C..TTT.",
+        "..............TT",
+        "...TT.T..TT.TT..",
+        "..TTTT~~TT.TTCC.",
+        "..TT.T~..TTT..RR"
+      ],
+      "route": [
+        "................",
+        "...........####S",
+        "...#####...#....",
+        "...#...#...#....",
+        "...#...#...#....",
+        "...#...#####....",
+        "G###............",
+        "................",
+        "................"
+      ],
+      "effects": {
+        "brush": [
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "quicksand": []
+      }
+    },
+    {
+      "id": "reed_marsh",
+      "name": "芦苇湿地",
+      "initialEnergy": 350,
+      "coreHp": 20,
+      "maxGuardians": 8,
+      "brushImmuneEnemies": [
+        "ant"
+      ],
+      "waves": [
+        {
+          "name": "芦边疾影",
+          "kinds": [
+            "lizard",
+            "rabbit",
+            "ant",
+            "mouse"
+          ],
+          "count": 12,
+          "gap": 1.15
+        },
+        {
+          "name": "林边鹿影",
+          "kinds": [
+            "deer",
+            "locust",
+            "beetle",
+            "rabbit"
+          ],
+          "count": 12,
+          "gap": 1.3
+        },
+        {
+          "name": "浅水穿行",
+          "kinds": [
+            "lizard",
+            "mouse",
+            "ant",
+            "boar",
+            "locust"
+          ],
+          "count": 15,
+          "gap": 1.05
+        },
+        {
+          "name": "鹿群渡滩",
+          "kinds": [
+            "deer",
+            "rabbit",
+            "beetle",
+            "lizard",
+            "boar"
+          ],
+          "count": 16,
+          "gap": 1.05
+        },
+        {
+          "name": "湿地迁徙",
+          "kinds": [
+            "ant",
+            "locust",
+            "mouse",
+            "rabbit",
+            "beetle",
+            "lizard",
+            "boar",
+            "deer"
+          ],
+          "count": 22,
+          "gap": 0.9
+        }
+      ],
+      "ground": [
+        "..~~~......R.R.~~~",
+        ".~~~~TT...T.T.~~~~",
+        ".~~.TT~~......~~..",
+        "......~~~......TT.",
+        "...C...~~.~~~.TT..",
+        "...TT.....~~~..R..",
+        "~~~.......~~......",
+        ".~~~..T.TT.CC.~~..",
+        "..~....TT.....~~~."
+      ],
+      "route": [
+        "..................",
+        "..................",
+        ".........#####....",
+        "G#####...#...#....",
+        ".....#...#...#....",
+        ".....#...#...#....",
+        ".....#####...####S",
+        "..................",
+        ".................."
+      ],
+      "effects": {
+        "brush": [
+          [
+            9,
+            7
+          ],
+          [
+            8,
+            7
+          ]
+        ],
+        "quicksand": [
+          [
+            14,
+            6
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            14,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "id": "valley_pass",
+      "name": "山谷回廊",
+      "initialEnergy": 375,
+      "coreHp": 20,
+      "maxGuardians": 10,
+      "brushImmuneEnemies": [
+        "ant"
+      ],
+      "waves": [
+        {
+          "name": "前哨足迹",
+          "kinds": [
+            "ant",
+            "rabbit",
+            "mouse",
+            "locust"
+          ],
+          "count": 13,
+          "gap": 1.1
+        },
+        {
+          "name": "石间穿行",
+          "kinds": [
+            "beetle",
+            "lizard",
+            "mouse",
+            "rabbit"
+          ],
+          "count": 14,
+          "gap": 1.12
+        },
+        {
+          "name": "山口巨影",
+          "kinds": [
+            "boar",
+            "deer",
+            "ant",
+            "locust"
+          ],
+          "count": 14,
+          "gap": 1.24
+        },
+        {
+          "name": "弯道追逐",
+          "kinds": [
+            "lizard",
+            "mouse",
+            "rabbit",
+            "beetle",
+            "locust",
+            "boar"
+          ],
+          "count": 18,
+          "gap": 0.98
+        },
+        {
+          "name": "林野交会",
+          "kinds": [
+            "deer",
+            "beetle",
+            "locust",
+            "ant",
+            "lizard",
+            "boar"
+          ],
+          "count": 20,
+          "gap": 1
+        },
+        {
+          "name": "守住食物链",
+          "kinds": [
+            "ant",
+            "rabbit",
+            "mouse",
+            "boar",
+            "locust",
+            "beetle",
+            "lizard",
+            "deer"
+          ],
+          "count": 26,
+          "gap": 0.87
+        }
+      ],
+      "ground": [
+        "TT.T.R.TTT..T...RR",
+        "TTTT.T..TT.TT.....",
+        "T...T.........~~..",
+        "..CC.TT...~~..~~~.",
+        "..C..T...~~~...~~.",
+        "......R..~~....CC.",
+        "...TT.T.......CC..",
+        "~~TT.TT..CC.T.TTT.",
+        "~~~..T.....RRTTT.T"
+      ],
+      "route": [
+        "..................",
+        "............#####S",
+        "....#####...#.....",
+        "....#...#...#.....",
+        "....#...#...#.....",
+        "....#...#...#.....",
+        "G####...#####.....",
+        "..................",
+        ".................."
+      ],
+      "effects": {
+        "brush": [
+          [
+            13,
+            5
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            6,
+            3
+          ]
+        ],
+        "quicksand": [
+          [
+            12,
+            7
+          ],
+          [
+            11,
+            7
+          ],
+          [
+            10,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "id": "clover_wood",
+      "name": "苜蓿林缘",
+      "ground": [
+        "TTTCCC...TTTT..R..",
+        "TTTTCT.TT.TT......",
+        "TTTTTT..........~~",
+        ".......TTT.....~~~",
+        ".......TTT......~~",
+        "....R..TTT....TTTT",
+        "~~...........TTTTT",
+        "~~~~.......CCCTTTT",
+        "~~~~.....R.CCCTTTT"
+      ],
+      "route": [
+        "..................",
+        ".............####S",
+        "......#####..#....",
+        "G##...#...#..#....",
+        "..#...#...#..#....",
+        "..#...#...####....",
+        "..#####...........",
+        "..................",
+        ".................."
+      ],
+      "initialEnergy": 385,
+      "coreHp": 20,
+      "maxGuardians": 10,
+      "brushImmuneEnemies": ["ant"],
+      "effects": {
+        "brush": [[14,5],[7,4],[3,6]],
+        "quicksand": [[11,4]]
+      },
+      "waves": [
+        { "name": "叶下虫串", "kinds": ["aphid","aphid","aphid","ant","rabbit"], "count": 15, "gap": 0.76 },
+        { "name": "草甸余响", "kinds": ["rabbit","mouse","ant","locust"], "count": 16, "gap": 1.03 },
+        { "name": "会走的柴捆", "kinds": ["bagworm","ant","locust","bagworm","rabbit"], "count": 15, "gap": 1.12 },
+        { "name": "甲壳与护枝", "kinds": ["beetle","bagworm","mouse","locust"], "count": 18, "gap": 1.05 },
+        { "name": "林间急行", "kinds": ["boar","rabbit","lizard","aphid","aphid"], "count": 20, "gap": 0.94 },
+        { "name": "树下合流", "kinds": ["bagworm","deer","locust","aphid","aphid","aphid"], "count": 22, "gap": 0.86 },
+        { "name": "守住林缘", "kinds": ["boar","bagworm","aphid","aphid","aphid","beetle","mouse","deer"], "count": 24, "gap": 0.8 }
+      ]
+    },
+    {
+      "id": "echo_grotto",
+      "name": "回声石窟",
+      "ground": [
+        "TTTT.CCR........~~",
+        "TTTTRCCCC.......~~",
+        "TTT....C...CC.RTTT",
+        "........R.RCC.CTTT",
+        "..R.CC.....RC..TTT",
+        "..C.CC......C.....",
+        "....CCC...........",
+        "~~~CCC...TTTTTCCRC",
+        "~~~......TTTTT.CC."
+      ],
+      "route": [
+        "..................",
+        ".........#####....",
+        "...####..#...#....",
+        "...#..#..#...#....",
+        "...#..#..#...#....",
+        "...#..####...#....",
+        "G###.........####S",
+        "..................",
+        ".................."
+      ],
+      "initialEnergy": 400,
+      "coreHp": 20,
+      "maxGuardians": 10,
+      "brushImmuneEnemies": ["ant"],
+      "effects": {
+        "brush": [[14,6],[7,6],[4,7]],
+        "quicksand": [[10,2],[6,3]]
+      },
+      "waves": [
+        { "name": "石口足迹", "kinds": ["mouse","bagworm","rabbit","beetle"], "count": 14, "gap": 1.1 },
+        { "name": "合翅夜行", "kinds": ["moth","mouse","moth","ant"], "count": 15, "gap": 1.12 },
+        { "name": "洞壁回声", "kinds": ["moth","locust","boar","bagworm"], "count": 17, "gap": 1.05 },
+        { "name": "长腿过弯", "kinds": ["cricket","cricket","rabbit","mouse"], "count": 16, "gap": 1.08 },
+        { "name": "蛛网落点", "kinds": ["cricket","locust","aphid","aphid","boar"], "count": 19, "gap": 0.97 },
+        { "name": "林影穿洞", "kinds": ["bagworm","moth","beetle","lizard"], "count": 20, "gap": 0.95 },
+        { "name": "深窟折返", "kinds": ["deer","moth","cricket","mouse","locust"], "count": 22, "gap": 0.9 },
+        { "name": "洞口合围", "kinds": ["boar","cricket","moth","bagworm","aphid","aphid","deer"], "count": 25, "gap": 0.84 }
+      ]
+    },
+    {
+      "id": "reed_causeway",
+      "name": "曲水苇湾",
+      "ground": [
+        "~~~R...TTRT.~~~~~~",
+        "~~~~...TTTT~~~~~~~",
+        ".......TTTT.......",
+        "..........~.~~~~~~",
+        "..TT.~~~~~~.~~~~C~",
+        ".TTT.~~~~~~.~.~CRC",
+        ".CTT........~..~C.",
+        "CCCTT~~~~~~~.~~~~~",
+        ".C.....~~....~~~~~"
+      ],
+      "route": [
+        "..................",
+        "..................",
+        "G####......######S",
+        "....#......#......",
+        "....#......#......",
+        "....#......#......",
+        "....########......",
+        "..................",
+        ".................."
+      ],
+      "initialEnergy": 420,
+      "coreHp": 20,
+      "maxGuardians": 10,
+      "brushImmuneEnemies": ["ant"],
+      "effects": {
+        "brush": [[15,3],[11,7],[5,3]],
+        "quicksand": [[12,6],[5,7]]
+      },
+      "waves": [
+        { "name": "苇滩来客", "kinds": ["lizard","mouse","bagworm","locust"], "count": 15, "gap": 1.07 },
+        { "name": "举螯护送", "kinds": ["deer","river_crab","rabbit","locust","mouse"], "count": 15, "gap": 1.2 },
+        { "name": "浅滩换位", "kinds": ["boar","river_crab","moth","beetle"], "count": 17, "gap": 1.07 },
+        { "name": "长堤水线", "kinds": ["water_snake","lizard","ant","rabbit"], "count": 16, "gap": 1.1 },
+        { "name": "泥岸追逐", "kinds": ["water_snake","cricket","mouse","moth"], "count": 19, "gap": 0.99 },
+        { "name": "苇根硬壳", "kinds": ["beetle","bagworm","boar","river_crab"], "count": 20, "gap": 1 },
+        { "name": "下游截击", "kinds": ["water_snake","water_snake","rabbit","lizard","boar"], "count": 22, "gap": 0.94 },
+        { "name": "群鹿过堤", "kinds": ["deer","river_crab","cricket","moth","mouse"], "count": 22, "gap": 0.92 },
+        { "name": "守住苇湾", "kinds": ["water_snake","lizard","deer","river_crab","aphid","aphid","aphid","rabbit"], "count": 25, "gap": 0.85 }
+      ]
+    },
+    {
+      "id": "acorn_ridge",
+      "name": "橡果林脊",
+      "ground": [
+        ".T.TT~~~~~.TTTTTT.",
+        ".T.TTR~~~......TT.",
+        ".T.TTT.....RTT.TR.",
+        "..........TT......",
+        "........TTTTT.....",
+        "CCC.............TT",
+        "CC.....RTTTTT..TTT",
+        ".........TTCCC.TTT",
+        "..~~~~.....CCC.RTT"
+      ],
+      "route": [
+        "..S...............",
+        "..#......######...",
+        "..#......#....#...",
+        "..########....#...",
+        "..............#...",
+        "......#########...",
+        "......#...........",
+        ".######...........",
+        ".G................"
+      ],
+      "initialEnergy": 440,
+      "coreHp": 20,
+      "maxGuardians": 10,
+      "brushImmuneEnemies": ["ant"],
+      "effects": {
+        "brush": [[5,4],[15,3],[8,6]],
+        "quicksand": [[12,2],[13,6],[3,8]]
+      },
+      "waves": [
+        { "name": "越过林脊", "kinds": ["rabbit","moth","cricket","mouse"], "count": 15, "gap": 1.05 },
+        { "name": "橡实落地", "kinds": ["chipmunk","rabbit","locust","mouse"], "count": 16, "gap": 1.1 },
+        { "name": "末弯疾影", "kinds": ["chipmunk","water_snake","lizard","aphid","aphid"], "count": 17, "gap": 1.03 },
+        { "name": "队尾谷粒", "kinds": ["ant","beetle","deer","spotted_dove"], "count": 16, "gap": 1.12 },
+        { "name": "护送林鸟", "kinds": ["boar","river_crab","spotted_dove","rabbit","mouse"], "count": 19, "gap": 1.03 },
+        { "name": "林下换线", "kinds": ["cricket","moth","chipmunk","bagworm"], "count": 20, "gap": 0.99 },
+        { "name": "第二次俯冲", "kinds": ["water_snake","beetle","deer","spotted_dove","chipmunk"], "count": 21, "gap": 0.95 },
+        { "name": "末路短跑", "kinds": ["chipmunk","lizard","mouse","cricket","boar"], "count": 22, "gap": 0.91 },
+        { "name": "领队与后援", "kinds": ["deer","river_crab","spotted_dove","moth","locust"], "count": 24, "gap": 0.9 },
+        { "name": "首尾分守", "kinds": ["boar","spotted_dove","chipmunk","aphid","aphid","water_snake","deer","river_crab"], "count": 26, "gap": 0.86 }
+      ]
+    },
+    {
+      "id": "herd_crossing",
+      "name": "群兽渡口",
+      "ground": [
+        ".~~..TR...........",
+        "~~~~TTTT...R..TT..",
+        "~~~RTTTT......TT..",
+        ".~~........~~.CC..",
+        ".TTC.CCC...~~.CCC.",
+        "TTTT.CC.....~.~R..",
+        "..............~~~.",
+        ".TT...R....~~~~~~.",
+        "............~~~~~."
+      ],
+      "route": [
+        "..........#######.",
+        "..........#.....#.",
+        "..........####..#.",
+        "....#####....#..#G",
+        "....#...#....#....",
+        "....#...#....#....",
+        "S####...######....",
+        "..................",
+        ".................."
+      ],
+      "initialEnergy": 460,
+      "coreHp": 20,
+      "maxGuardians": 10,
+      "brushImmuneEnemies": ["ant"],
+      "effects": {
+        "brush": [[5,5],[13,7],[15,1]],
+        "quicksand": [[7,4],[9,6],[11,3],[17,4]]
+      },
+      "waves": [
+        { "name": "渡口哨兵", "kinds": ["beetle","ant","locust","mouse"], "count": 16, "gap": 1.05 },
+        { "name": "举尾试探", "kinds": ["scorpion","ant","beetle","mouse"], "count": 14, "gap": 1.14 },
+        { "name": "两处警报", "kinds": ["scorpion","cricket","chipmunk","mouse","boar"], "count": 18, "gap": 1.04 },
+        { "name": "重蹄先行", "kinds": ["buffalo","aphid","aphid","mouse","rabbit","locust","cricket","ant","mouse"], "count": 18, "gap": 1.08 },
+        { "name": "泥堤护卫", "kinds": ["deer","river_crab","beetle","water_snake","boar"], "count": 19, "gap": 1.01 },
+        { "name": "树梢追粮", "kinds": ["deer","spotted_dove","bagworm","moth","mouse"], "count": 21, "gap": 0.98 },
+        { "name": "草场重蹄", "kinds": ["buffalo","locust","aphid","aphid","mouse","boar","river_crab","scorpion","chipmunk","rabbit","cricket"], "count": 22, "gap": 0.98 },
+        { "name": "折返突袭", "kinds": ["chipmunk","water_snake","cricket","scorpion","mouse"], "count": 23, "gap": 0.94 },
+        { "name": "截住护送队", "kinds": ["boar","river_crab","spotted_dove","moth","bagworm","beetle"], "count": 24, "gap": 0.92 },
+        { "name": "渡口清道", "kinds": ["scorpion","water_snake","cricket","deer","river_crab","chipmunk"], "count": 24, "gap": 0.9 },
+        { "name": "群兽过渡口", "kinds": ["buffalo","spotted_dove","aphid","aphid","aphid","mouse","mouse","boar","river_crab","water_snake","rabbit","rabbit","rabbit"], "count": 26, "gap": 0.87 }
+      ]
+    }
+  ]
+}
