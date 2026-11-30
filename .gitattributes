@@ -1,0 +1,2 @@
+# The game verifies the byte size and checksum of each exported asset.
+games/food/game/assets/** -text
