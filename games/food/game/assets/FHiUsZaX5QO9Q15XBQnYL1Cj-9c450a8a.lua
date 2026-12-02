@@ -50,12 +50,14 @@ function LevelSelect.create(menu, hasErrors)
     local cardW = math.min(354, (contentW - (columns - 1) * gap) / columns)
     local cardH = math.min(386, cardW + 110)
     local artH = cardH - 119
-    local deckW = cardW * columns + gap * (columns - 1)
-    local deckX, deckY = (w - deckW) / 2, (h - cardH) / 2 + 7
     local index = math.max(1, math.min(menu.state.levelIndex or campaign.frontier, #levels))
     local page = math.floor((index - 1) / columns) + 1
     local pages = math.ceil(#levels / columns)
     local first = (page - 1) * columns + 1
+    local last = math.min(first + columns - 1, #levels)
+    local count = last - first + 1
+    local deckW = cardW * count + gap * (count - 1)
+    local deckX, deckY = (w - deckW) / 2, (h - cardH) / 2 + 7
 
     -- Labels, image panels and their input bounds use the same safe-area coordinates.
     local function at(props, x, y, width, height)
@@ -102,7 +104,7 @@ function LevelSelect.create(menu, hasErrors)
         function() menu:ShowPage("home") end))
     area:AddChild(panel({112, 133, 104, 180}, margin, deckY - 13, contentW, 1))
 
-    for stage = first, math.min(first + columns - 1, #levels) do
+    for stage = first, last do
         local level = assert(levels[stage])
         local open = campaign:canPlay(level.id)
         local won = campaign.completed[level.id]

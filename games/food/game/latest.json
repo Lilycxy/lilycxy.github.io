@@ -1,9 +1,9 @@
 {
   "format": 1,
   "version": "1.0.1",
-  "build": 2,
-  "client": "fcb3c6ce",
-  "server": "e880368f",
-  "generated_at": "2026-11-30T14:33:00.413583Z",
+  "build": 3,
+  "client": "52e690ad",
+  "server": "46d560ec",
+  "generated_at": "2026-12-02T11:57:38.224553Z",
   "engine": "ef9e23e2"
 }

@@ -1,6 +1,6 @@
 return {
     id = "meadow", name = "晨光草甸",
-    initialEnergy = 370, coreHp = 20, maxGuardians = 10,
+    initialEnergy = 160, coreHp = 20, maxGuardians = 10,
     brushImmuneEnemies = { "ant" }, effects = { brush = {}, quicksand = {} },
     ground = {
         "TT.T.T..TT.R...TT.",

@@ -16,6 +16,8 @@ local TitleMenu = require("Game.TitleMenu")
 ---@field marks table<string, Label>
 ---@field locks table<string, Panel>
 ---@field slots {panel:Panel, contents:Panel, portrait:Panel, name:Label, cost:Label, empty:Label, number:Label, cooldownLabel:Label, cooldownFraction:number}[]
+---@field slotNameSizes table<string, number>
+---@field shortSidebar boolean
 ---@field selectionMeter Panel[]
 ---@field selection Panel
 ---@field battleBody Panel
@@ -65,6 +67,11 @@ local function label(text, size, tint, extra)
     return UI.Label(p)
 end
 
+local function fittedSize(text, size, width, weight)
+    local measured = UI.MeasureTextWidth(text, UI.Theme.FontSize(size), UI.Theme.FontFace(nil, weight), 0)
+    return size * math.min(1, math.max(1, width - 2) / math.max(1, measured))
+end
+
 local function icon(kind, tint, size)
     size = size or 30
     return Draw {
@@ -73,11 +80,11 @@ local function icon(kind, tint, size)
     }
 end
 
-local function animal(kind, width, height, scale, id)
+local function incomingAnimal(kind)
     return Draw {
-        id = id, width = width, height = height, pointerEvents = "none",
+        id = "incoming_" .. kind, width = 21, height = "100%", flexShrink = 1, pointerEvents = "none",
         draw = function(v, l)
-            A.animal(v, kind, l.x + l.w / 2, l.y + l.h / 2 + 4, scale or math.min(l.w / 100, l.h / 90), 1, 0)
+            A.animal(v, kind, l.x + l.w / 2, l.y + l.h / 2, math.min(l.w / 88, l.h / 64), 1, 0)
         end,
     }
 end
@@ -110,8 +117,9 @@ local function lineupSlot(self, i, compact)
             local kind = g.lineup[i]
             if kind then A.animal(v, kind, l.x+l.w/2, l.y+l.h/2, math.min(l.w/90, l.h/70), 1, 0) end
         end } } }
-    local name = label("", compact and 12 or 15, P.ink, { fontWeight = "bold" })
-    local cost = label("", 11, P.green, { fontWeight = "bold" })
+    local name = label("", compact and 12 or 15, P.ink, { width = "100%", height = compact and 20 or 25,
+        textAlign = "center", fontWeight = "bold" })
+    local cost = label("", 11, P.green, { width = 29, height = 19, fontWeight = "bold" })
     local contents = UI.Panel { width = "100%", alignItems = "center", justifyContent = "center", pointerEvents = "none",
         children = { portrait, name, UI.Panel { flexDirection = "row", alignItems = "center", gap = 3,
             children = { icon("leaf", P.green, 14), cost } } } }
@@ -119,7 +127,7 @@ local function lineupSlot(self, i, compact)
     local number = label(tostring(i), 10, P.muted, { position = "absolute", top = 4, left = 5,
         width = 16, textAlign = "center", fontWeight = "bold", pointerEvents = "none" })
     local cooldownLabel = label("", compact and 9 or 10, P.white, {
-        position = "absolute", right = 4, top = 4, width = compact and 23 or 27, maxLines = 1,
+        position = "absolute", right = 4, top = 4, minWidth = compact and 23 or 27, paddingHorizontal = 2, maxLines = 1,
         textAlign = "center", fontWeight = "bold", backgroundColor = P.cooldownBadge,
         visible = false, pointerEvents = "none",
     })
@@ -145,13 +153,17 @@ local function lineupSlot(self, i, compact)
     return panel
 end
 
-local function selectionPanel(self, compact)
+local function selectionPanel(self, compact, contentWidth)
     local g = self.game
     local pageSize = C.lineupSlots
     local pageCount = math.max(1, math.ceil(#C.order/pageSize))
     local page = 1
+    local rowPadding, rowGap = compact and 8 or 20, compact and 5 or 12
+    local cardPadding = compact and 4 or 7
+    local textWidth = (contentWidth - 2 * rowPadding - (pageSize - 1) * rowGap) / pageSize - 2 * cardPadding
+    local costHeight = compact and 20 or 25
     local row = UI.Panel { id = "candidate_row", flexGrow = 1, flexBasis = 0, flexShrink = 1,
-        padding = compact and 8 or 20, flexDirection = "row", gap = compact and 5 or 12 }
+        padding = rowPadding, flexDirection = "row", gap = rowGap }
     local function addPosition(content)
         row:AddChild(UI.Panel { flexGrow = 1, flexBasis = 0, flexShrink = 1,
             pointerEvents = "box-none", children = { content } })
@@ -172,10 +184,10 @@ local function selectionPanel(self, compact)
     self.labels.chosen = label("", compact and 18 or 24, P.white, { fontWeight = "bold" })
     local banner = UI.Panel { backgroundColor = P.green, paddingHorizontal = compact and 12 or 22, borderRadius = 0,
         height = compact and 63 or 95, flexDirection = "row", alignItems = "center", gap = 8, children = {
-            UI.Panel { gap = 3, children = {
-                label("选择出战守卫", compact and 20 or 28, P.white, { fontWeight = "bold" }),
-                label("点选已解锁的守卫，再点一次即可移出阵容。", compact and 10 or 13, P.soft),
-            } }, UI.Spacer(),
+            UI.Panel { flexGrow = 1, flexBasis = 0, gap = 3, children = {
+                label("选择出战守卫", compact and 20 or 28, P.white, { width = "100%", fontWeight = "bold" }),
+                label("点选已解锁的守卫，再点一次即可移出阵容。", compact and 10 or 13, P.soft, { width = "100%" }),
+            } },
             UI.Panel { alignItems = "flex-end", gap = 5, children = { self.labels.chosen, meter } },
         } }
     for _, kind in ipairs(C.order) do
@@ -188,12 +200,13 @@ local function selectionPanel(self, compact)
         local lock = UI.Panel { id = "lock_" .. kind, position = "absolute", left = 0, right = 0, top = 0, bottom = 0,
             pointerEvents = "none", borderRadius = 0, backgroundColor = { 87, 91, 94, 150 },
             justifyContent = "center", alignItems = "center", children = {
-                UI.Panel { width = lockSize, height = lockSize, pointerEvents = "none", borderRadius = 0,
+                UI.Panel { width = lockSize, height = lockSize, maxWidth = "100%", maxHeight = "100%",
+                    pointerEvents = "none", borderRadius = 0,
                     backgroundImage = "ui/guardian-lock.png", backgroundFit = "contain" },
             } }
         self.locks[kind] = lock
         local card = UI.Panel { id = "candidate_" .. kind, flexGrow = 1, flexShrink = 1, flexBasis = 0,
-            padding = compact and 4 or 7, gap = compact and 2 or 6, borderRadius = 0,
+            padding = cardPadding, gap = compact and 2 or 6, borderRadius = 0,
             backgroundColor = P.white, borderColor = P.line, borderWidth = 1,
             onClick = function() S.toggleLineup(g, kind) end,
             children = {
@@ -201,15 +214,20 @@ local function selectionPanel(self, compact)
                     alignItems = "center", justifyContent = "center", pointerEvents = "none",
                     children = { Draw { width = "85%", height = "85%", pointerEvents = "none", draw = function(v, l)
                         A.animal(v, kind, l.x+l.w/2, l.y+l.h/2, math.min(l.w/90, l.h/70, 2.2), 1, 0)
-                    end }, mark } },
-                label(def.name, compact and 15 or 21, P.ink, { fontWeight = "bold", pointerEvents = "none" }),
-                label(def.role, compact and 10 or 13, P.muted, { pointerEvents = "none" }),
+                    end }, mark, lock } },
+                -- Explicit line boxes keep Web font measurement from resizing the portrait.
+                label(def.name, fittedSize(def.name, compact and 15 or 21, textWidth, "bold"), P.ink,
+                    { width = "100%", height = compact and 25 or 35, fontWeight = "bold", pointerEvents = "none" }),
+                label(def.role, fittedSize(def.role, compact and 10 or 13, textWidth), P.muted,
+                    { width = "100%", height = compact and 17 or 22, pointerEvents = "none" }),
                 UI.Panel { height = 1, backgroundColor = P.line, pointerEvents = "none" },
-                UI.Panel { flexDirection = "row", alignItems = "center", gap = 3, pointerEvents = "none", children = {
-                    icon("leaf", P.green, compact and 13 or 17), label(tostring(def.cost), compact and 12 or 15, P.green, { fontWeight = "bold" }),
-                    UI.Spacer(), label("能量", compact and 9 or 11, P.muted),
+                UI.Panel { height = costHeight, flexDirection = "row", alignItems = "center", gap = 3, pointerEvents = "none", children = {
+                    icon("leaf", P.green, compact and 13 or 17),
+                    label(tostring(def.cost), compact and 12 or 15, P.green, { width = 0, flexGrow = 1,
+                        height = costHeight, fontWeight = "bold" }),
+                    label("能量", compact and 9 or 11, P.muted, { width = compact and 26 or 32,
+                        height = costHeight, textAlign = "right", visible = textWidth >= (compact and 76 or 96) }),
                 } },
-                lock,
             } }
         addPosition(card)
         self.candidates[kind] = card
@@ -250,8 +268,14 @@ function View:Init(g, menuState)
     self.labels, self.cards, self.pips = {}, {}, {}
     self.candidates, self.marks, self.locks, self.slots, self.selectionMeter = {}, {}, {}, {}, {}
     self.lastKey, self.helpOpen, self.wasPaused = "", false, false
-    local compact = UI.GetHeight() < 660 or UI.GetWidth() < 1100
+    local _, _, safeWidth, safeHeight = UI.GetSafeContentArea()
+    local compact = safeHeight < 660 or safeWidth < 1100
+    local outerPadding = compact and 12 or 22
+    local contentWidth = safeWidth - 2 * outerPadding
     local sideWidth = compact and 212 or 244
+    -- The full-height roster and header leave less vertical room for the sidebar in landscape.
+    local shortSidebar = safeHeight < (compact and 600 or 720)
+    self.shortSidebar = shortSidebar
     local function field(key, text, size, tint, extra)
         local w = label(text, size, tint, extra)
         self.labels[key] = w
@@ -358,42 +382,50 @@ function View:Init(g, menuState)
 
     local pipRow = UI.Panel { flexDirection = "row", gap = 5, height = 6 }
     self.pipRow = pipRow
-    self.waveAnimals = UI.Panel { flexDirection = "row", gap = 2, height = 30, alignItems = "center" }
+    self.waveAnimals = UI.Panel { flexDirection = "row", gap = 2, height = shortSidebar and 19 or 30, alignItems = "center" }
     local wavePanel = UI.Panel {
-        height = compact and 112 or 136, padding = compact and 12 or 16, gap = compact and 4 or 8, borderRadius = 0, backgroundColor = P.white,
+        padding = shortSidebar and 8 or (compact and 12 or 16), gap = shortSidebar and 3 or (compact and 4 or 8),
+        borderRadius = 0, backgroundColor = P.white,
         children = {
-            UI.Panel { flexDirection = "row", alignItems = "center", children = {
+            UI.Panel { height = 17, flexDirection = "row", alignItems = "center", children = {
                 field("phase", "准备阶段", 10, P.green, { fontWeight = "bold" }), UI.Spacer(),
-                field("waveNumber", "WAVE 01", 9, P.muted, { letterSpacing = 1 }),
+                field("waveNumber", "WAVE 01", 9, P.muted, { width = 64, textAlign = "right", letterSpacing = 1 }),
             } },
-            UI.Panel { flexDirection = "row", alignItems = "center", children = {
-                field("waveName", "草丛的动静", 16, P.ink, { fontWeight = "bold" }), UI.Spacer(),
+            UI.Panel { height = shortSidebar and 24 or 27, flexDirection = "row", gap = 4, alignItems = "center", children = {
+                field("waveName", "草丛的动静", shortSidebar and 14 or 16, P.ink,
+                    { flexGrow = 1, flexBasis = 0, maxLines = 1, fontWeight = "bold" }),
                 field("incoming", "", 10, P.muted),
             } },
             pipRow, self.waveAnimals,
         },
     }
 
-    self.focusAnimal = Draw { width = 70, height = 60, pointerEvents = "none", draw = function(v, l)
-        A.box(v, l.x + l.w / 2 - 29, l.y + l.h / 2 - 29, 58, 58, C.towers[g.selectedKind].pale)
-        A.animal(v, g.selectedKind, l.x + l.w / 2, l.y + l.h / 2 + 1, 0.62, 1, g.time * 1.5)
+    local portraitHeight = shortSidebar and 36 or 60
+    self.focusAnimal = Draw { width = portraitHeight + 10, height = portraitHeight, pointerEvents = "none", draw = function(v, l)
+        local side = l.h - 2
+        A.box(v, l.x + (l.w-side)/2, l.y + 1, side, side, C.towers[g.selectedKind].pale)
+        A.animal(v, g.selectedKind, l.x + l.w / 2, l.y + l.h / 2 + 1, 0.62 * l.h / 60, 1, g.time * 1.5)
     end }
     self.upgradeButton = button("点击地图部署", act(function()
         S.upgrade(g)
-    end), { width = "100%", height = 36, fontSize = 11 })
+    end), { width = shortSidebar and 0 or "100%", flexGrow = shortSidebar and 3 or 0,
+        height = shortSidebar and 30 or 36, fontSize = shortSidebar and 9 or 11, paddingHorizontal = shortSidebar and 3 or 12 })
     self.sellButton = quietButton("取消选择", act(function()
         if g.selectedTower then S.sell(g) else S.cancel(g) end
-    end), { width = "100%", height = 29, fontSize = 9 })
+    end), { width = shortSidebar and 0 or "100%", flexGrow = shortSidebar and 2 or 0,
+        height = shortSidebar and 30 or 29, fontSize = 9, paddingHorizontal = shortSidebar and 3 or 12 })
     local focus = UI.Panel {
-        flexGrow = 1, flexShrink = 1, flexBasis = 0, padding = compact and 12 or 14, gap = 4,
+        flexGrow = 1, flexShrink = 1, flexBasis = 0, padding = shortSidebar and 8 or (compact and 12 or 14), gap = shortSidebar and 2 or 4,
         borderRadius = 0, backgroundColor = P.white,
         children = {
-            field("focusCaption", "守卫档案  /  GUARDIAN", 8, P.muted, { letterSpacing = 1, visible = not compact }),
-            UI.Panel { flexDirection = "row", alignItems = "center", gap = 8, height = 60, children = {
+            field("focusCaption", "守卫档案  /  GUARDIAN", 8, P.muted, { letterSpacing = 1, visible = not compact and not shortSidebar }),
+            UI.Panel { flexDirection = "row", alignItems = "center", gap = 8, height = portraitHeight, children = {
                 self.focusAnimal,
-                UI.Panel { flexGrow = 1, flexBasis = 0, gap = 2, children = {
-                    field("focusName", "赤狐", compact and 15 or 17, P.ink, { fontWeight = "bold", maxLines = 1 }),
-                    field("focusLevel", "", 10, P.muted, { visible = false }),
+                UI.Panel { flexGrow = 1, flexBasis = 0, height = portraitHeight, flexDirection = shortSidebar and "row" or "column",
+                    alignItems = shortSidebar and "center" or "stretch", justifyContent = "center", gap = shortSidebar and 4 or 2, children = {
+                    field("focusName", "赤狐", compact and 15 or 17, P.ink, { width = shortSidebar and 0 or "100%",
+                        flexGrow = shortSidebar and 1 or 0, height = compact and 26 or 30, fontWeight = "bold" }),
+                    field("focusLevel", "", 10, P.muted, { width = shortSidebar and 32 or "100%", height = 18, visible = false }),
                 } },
             } },
             UI.Panel { height = 1, backgroundColor = P.line },
@@ -401,22 +433,30 @@ function View:Init(g, menuState)
                 field("description", "", 9, P.muted),
                 field("description2", "", 9, P.muted),
             } },
-            UI.Panel { flexDirection = "row", gap = 12, children = {
-                UI.Panel { flexGrow = 1, gap = 3, children = { label("捕获力", 8, P.muted), field("power", "32", 15, P.ink, { fontWeight = "bold" }) } },
-                UI.Panel { flexGrow = 1, gap = 3, children = { label("守护范围", 8, P.muted), field("range", "175", 15, P.ink, { fontWeight = "bold" }) } },
-                UI.Panel { flexGrow = 1, gap = 3, children = { label("克制", 8, P.muted), field("prey", "野兔", 12, P.green, { fontWeight = "bold" }) } },
+            UI.Panel { flexDirection = "row", gap = compact and 6 or 10, children = {
+                UI.Panel { flexGrow = 1, flexBasis = 0, gap = 3, children = { label("捕获力", 8, P.muted), field("power", "32", compact and 13 or 15, P.ink, { width = "100%", fontWeight = "bold" }) } },
+                UI.Panel { flexGrow = 1, flexBasis = 0, gap = 3, children = { label("守护范围", 8, P.muted), field("range", "175", compact and 13 or 15, P.ink, { width = "100%", fontWeight = "bold" }) } },
+                UI.Panel { width = 66, gap = 3, children = { label("克制", 8, P.muted), field("prey", "野兔", 12, P.green, { width = "100%", fontWeight = "bold" }) } },
             } },
-            UI.Spacer(), self.upgradeButton, self.sellButton,
+            UI.Spacer(), UI.Panel { flexDirection = shortSidebar and "row" or "column", gap = 4,
+                children = { self.upgradeButton, self.sellButton } },
         },
     }
 
     self.battleBody = UI.Panel {
         flexDirection = "row", flexGrow = 1, flexBasis = 0, flexShrink = 1, gap = 16,
-        children = { map, UI.Panel { width = sideWidth, gap = 12, children = { wavePanel, focus } } },
+        children = { map, UI.Panel { width = sideWidth, gap = shortSidebar and 6 or 12, children = { wavePanel, focus } } },
     }
 
-    self.selection = selectionPanel(self, compact)
-    local roster = UI.Panel { flexDirection = "row", gap = compact and 4 or 8, flexGrow = 1, flexBasis = 0 }
+    self.selection = selectionPanel(self, compact, contentWidth)
+    local rosterGap, actionGap = compact and 4 or 8, compact and 8 or 16
+    local actionWidth = compact and 136 or sideWidth
+    local slotWidth = (contentWidth - actionWidth - actionGap - (C.lineupSlots - 1) * rosterGap) / C.lineupSlots
+    self.slotNameSizes = {}
+    for _, kind in ipairs(C.order) do
+        self.slotNameSizes[kind] = fittedSize(C.towers[kind].name, compact and 12 or 15, slotWidth - 8, "bold")
+    end
+    local roster = UI.Panel { flexDirection = "row", gap = rosterGap, flexGrow = 1, flexBasis = 0 }
     for i = 1, C.lineupSlots do roster:AddChild(lineupSlot(self, i, compact)) end
     self.startButton = button("", act(function()
         if g.state == "choosing" then S.confirmLineup(g) else S.startWave(g) end
@@ -425,14 +465,14 @@ function View:Init(g, menuState)
     local footer = UI.Panel {
         height = slotHeight + 37, gap = 8,
         children = {
-            UI.Panel { flexDirection = "row", alignItems = "center", height = 23, children = {
+            UI.Panel { flexDirection = "row", alignItems = "center", height = compact and 23 or 27, children = {
                 field("footerTitle", "", compact and 13 or 16, P.ink, { fontWeight = "bold" }),
                 field("footerHint", "", 10, P.muted, { marginLeft = 8 }), UI.Spacer(),
                 field("caught", "已驱离  0", 10, P.green),
             } },
-            UI.Panel { height = slotHeight, flexDirection = "row", gap = compact and 8 or 16, children = {
+            UI.Panel { height = slotHeight, flexDirection = "row", gap = actionGap, children = {
                 roster,
-                UI.Panel { width = compact and 136 or sideWidth, justifyContent = "center", gap = 10, children = {
+                UI.Panel { width = actionWidth, justifyContent = "center", gap = 10, children = {
                     self.startButton, field("bonus", "每波结束恢复生态能量", 9, P.muted, { textAlign = "center" }),
                 } },
             } },
@@ -443,7 +483,7 @@ function View:Init(g, menuState)
     self.modalLines = {}
     local modalText = UI.Panel { width = "100%", gap = 6 }
     for i = 1, 5 do
-        local line = label("", 11, P.muted, { textAlign = "center", width = "100%", height = 20 })
+        local line = label("", 11, P.muted, { textAlign = "center", width = "100%", whiteSpace = "normal" })
         self.modalLines[i] = line
         modalText:AddChild(line)
     end
@@ -467,7 +507,7 @@ function View:Init(g, menuState)
         } } },
     }
 
-    self.content = UI.SafeAreaView { width = "100%", height = "100%", padding = compact and 12 or 22,
+    self.content = UI.SafeAreaView { width = "100%", height = "100%", padding = outerPadding,
         gap = compact and 8 or 13, visible = not menuState.open,
         children = { header, UI.Panel { height = 1, backgroundColor = P.line }, self.selection, self.battleBody, footer } }
     self.menu = TitleMenu.new(g, menuState, function(level, slot)
@@ -587,7 +627,11 @@ function View:BoardPoint(x, y)
 end
 
 function View:SetModalLines(lines)
-    for i, line in ipairs(self.modalLines) do line:SetText(lines[i] or "") end
+    for i, line in ipairs(self.modalLines) do
+        local text = lines[i] or ""
+        line:SetText(text)
+        line:SetVisible(text ~= "")
+    end
 end
 
 function View:Help(open)
@@ -603,9 +647,9 @@ function View:Help(open)
         self.modalTitle:SetText("田野守护指南")
         self:SetModalLines({
             "1  选卡点格部署，触屏点同格两次。灰层退尽后可再部署同种守卫。",
-            "2  每格一名，最多 " .. g.level.maxGuardians .. " 名。点击驻守地块可升级或回收。",
-            "3  绿色 ↑ 表示特色能力提升 20%，红色 ↓ 表示降低 20%。",
-            "4  克制伤害为 1.8 倍。猫头鹰减速，灰狼可驱离一群动物。",
+            "2  每格一名，上限 " .. g.level.maxGuardians .. " 名。点守卫升级或回收。首波前全额退还，开波后退还 65%。",
+            "3  绿色 ↑ 提升特色能力 20%，红色 ↓ 降低 20%。",
+            "4  满员且全员至少 3 级可逐只专精。捕获力再增 4%，克制从 1.8 倍升至 2.15 倍。",
             "5  动物沿土路从红旗前往古树，守住全部 " .. #g.level.waves .. " 波。",
         })
         self.modalAction:SetText("明白了，开始守护")
@@ -650,6 +694,7 @@ function View:UpdateLineup(choosing)
             local def = C.towers[kind]
             slot.portrait:SetStyle({ backgroundColor = def.pale })
             slot.name:SetText(def.name)
+            slot.name:SetFontSize(self.slotNameSizes[kind])
             slot.cost:SetText(tostring(def.cost))
         end
     end
@@ -672,6 +717,7 @@ function View:UpdateLineup(choosing)
             local open = g.campaign:canPick(kind)
             self.locks[kind]:SetVisible(not open)
             card:SetStyle({ borderWidth = chosen and 3 or 1, borderColor = chosen and P.green or P.line,
+                backgroundColor = open and P.white or { 156, 155, 145, 255 },
                 pointerEvents = open and "auto" or "none" })
             self.marks[kind]:SetText(chosen and "✓" or "")
             self.marks[kind]:SetStyle({ backgroundColor = chosen and P.green or P.white })
@@ -693,6 +739,7 @@ function View:Update()
     end
     if g.state == "choosing" then return end
     local tower = g.selectedTower
+    local cell = tower and tower.cell or g.preview
     local habitat = tower and tower.habitat
     local status = ""
     if g.preview then
@@ -702,7 +749,7 @@ function View:Update()
     end
     local key = table.concat({ g.energy, g.hp, g.wave, g.state, tostring(g.paused), g.speed,
         g.selectedKind, tostring(g.deploying), tower and tower.id or 0, tower and tower.level or 0,
-        #g.towers, habitat or "", status, g.kills, g.spawned, g.resolved, g.notice }, "|")
+        #g.towers, habitat or "", cell and cell.ground or "", status, g.kills, g.spawned, g.resolved, g.notice }, "|")
     if key == self.lastKey then return end
     self.lastKey = key
     local function set(id, text) self.labels[id]:SetText(text) end
@@ -722,7 +769,7 @@ function View:Update()
         pip:SetStyle({ backgroundColor = i <= g.wave and P.green or (i == number and P.gold or P.line) })
     end
     local def = C.towers[g.selectedKind]
-    local stats = S.stats(tower or { kind = g.selectedKind, level = 1, habitat = habitat })
+    local stats = S.stats(tower or { kind = g.selectedKind, level = 1, habitat = habitat, cell = cell }, g.wave)
     set("focusCaption", tower and "驻地守卫  /  GUARDIAN" or "守卫档案  /  GUARDIAN")
     set("focusName", def.name)
     self.labels.focusLevel:SetVisible(tower ~= nil)
@@ -730,17 +777,23 @@ function View:Update()
     local effect, detail = "", ""
     if habitat then
         local modifier = affinityLabels[def.affinityStat] .. (stats.affinity > 1 and " +20%" or " −20%")
-        effect = C.habitats[habitat].name .. " · " .. def.name .. modifier
-        detail = C.habitats[habitat].name .. " · " .. modifier
+        if def.affinityStat == "splash" then
+            local bonus = stats.echoSplashBonus > 0 and ("（草坡+" .. displayNumber(stats.echoSplashBonus) .. "）")
+                or (stats.affinity > 1 and "（适宜+20%）" or "（−20%）")
+            modifier = "群攻半径 " .. displayNumber(stats.splashRadius) .. bonus
+        end
+        local terrainName = cell and cell.ground == "H" and "回声草坡" or C.habitats[habitat].name
+        effect = terrainName .. " · " .. def.name .. modifier
+        detail = terrainName .. " · " .. modifier
+        if def.affinityStat == "rate" then
+            detail = detail .. string.format(" · %.2f秒/次", stats.interval)
+        end
     end
     set("description", def.role .. " · 适宜" .. def.habitatNames)
-    if habitat then
-        if def.affinityStat == "rate" then detail = detail .. string.format(" · %.2f秒/次", stats.interval)
-        elseif def.affinityStat == "splash" then detail = detail .. " · " .. displayNumber(stats.splashRadius) end
-    end
     if detail == "" then
-        detail = status ~= "" and status or (affinityLabels[def.affinityStat] .. "：适宜 +20% · 其他 −20%")
+        detail = status ~= "" and status or (affinityLabels[def.affinityStat] .. "：适宜+20%，其他−20%")
     end
+    local upgradeCost = tower and S.upgradeCost(g, tower)
     set("description2", detail)
     if g.preview then
         local prefix = habitat and (effect .. "  ·  " .. def.cost .. " 生态能量  ·  ") or ""
@@ -749,9 +802,27 @@ function View:Update()
     set("power", displayNumber(stats.damage))
     set("range", displayNumber(stats.range))
     set("prey", def.preyName)
-    self.upgradeButton:SetText(tower and (tower.level >= 3 and "已达最高等级" or ("升级守卫  ·  " .. stats.upgradeCost .. " 能量")) or (g.deploying and ("点击地图部署  ·  " .. def.cost) or "选择守卫后部署"))
-    self.sellButton:SetText(tower and ("回收守卫  +" .. stats.sellValue .. " 能量") or (g.deploying and "取消选择" or "选择下方动物卡"))
-    self.upgradeButton:SetDisabled(not tower or (tower.level >= 3 or g.energy < stats.upgradeCost))
+    if tower then
+        local upgrade = self.shortSidebar and "升级 · %d 能量" or "升级守卫  ·  %d 能量"
+        local sell = self.shortSidebar and "回收 +%d" or "回收守卫  +%d 能量"
+        if g.wave == 0 then sell = self.shortSidebar and "全退 +%d" or "全额回收  +%d 能量" end
+        if tower.level >= C.specializationLevel then
+            self.upgradeButton:SetText("已完成专精")
+        elseif not upgradeCost then
+            self.upgradeButton:SetText(self.shortSidebar and "满编3级可专精" or "满员且全员3级可专精")
+        else
+            if tower.level == C.specializationLevel - 1 then upgrade = self.shortSidebar and "专精 · %d" or "守卫专精  ·  %d 能量" end
+            self.upgradeButton:SetText(string.format(upgrade, upgradeCost))
+        end
+        self.sellButton:SetText(string.format(sell, stats.sellValue))
+    elseif g.deploying then
+        self.upgradeButton:SetText((self.shortSidebar and "点格部署 · " or "点击地图部署  ·  ") .. def.cost)
+        self.sellButton:SetText("取消选择")
+    else
+        self.upgradeButton:SetText("选择守卫后部署")
+        self.sellButton:SetText(self.shortSidebar and "请先选卡" or "选择下方动物卡")
+    end
+    self.upgradeButton:SetDisabled(not upgradeCost or g.energy < upgradeCost)
     self.sellButton:SetDisabled(not tower and not g.deploying)
     for i, kind in ipairs(g.lineup) do
         local active = (g.deploying or tower ~= nil) and kind == g.selectedKind
@@ -763,7 +834,7 @@ function View:Update()
     self.pauseOverlay:SetVisible(g.paused and not self.helpOpen and (g.state == "ready" or g.state == "wave"))
     self.startButton:SetDisabled(g.state ~= "ready" or g.paused)
     self.startButton:SetText(g.state == "wave" and "守卫正在行动…" or ("开始第 " .. number .. " 波  →"))
-    set("bonus", g.state == "wave" and "捕获或驱离动物，获得生态能量" or ("守住下一波，奖励 " .. (45 + number * 10) .. " 能量"))
+    set("bonus", g.state == "wave" and "捕获或驱离可获得能量" or ("守住本波 +" .. (45 + number * 10) .. " 能量"))
     if self.lastWaveAnimals ~= number then
         self.lastWaveAnimals = number
         self.waveAnimals:ClearChildren()
@@ -771,7 +842,7 @@ function View:Update()
         for i = 1, math.min(#wave.kinds, wave.count) do
             local kind = wave.kinds[i]
             if not seen[kind] then
-                self.waveAnimals:AddChild(animal(kind, 21, 28, 0.26, "incoming_" .. kind))
+                self.waveAnimals:AddChild(incomingAnimal(kind))
                 seen[kind] = true
             end
         end

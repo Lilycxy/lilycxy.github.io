@@ -73,6 +73,12 @@ local mound = Pixel.stamp({
     "ggbbkkkbbgb","gbbkkkkkbgb","bbbkkkkkbbb","..sssssss..",
 }, { h = palette.meadow, g = palette.bark, b = palette.wood, k = palette.ink, s = palette.sand })
 
+local echoHill = Pixel.stamp({
+    "......hhh......", "....hh...hh....", "...h..hhh..h...", ".....h...h.....",
+    "......mmm......", "....mmgggmm....", "..mmgggggggmm..", ".mggggmmgggggm.",
+    "mgggmmggggggggm", ".dddgggddddddd.", "...ddddddddd...",
+}, { h = palette.light, m = palette.mint, g = palette.moss, d = palette.deep })
+
 local function terrainTile(v, cell, col, row, time)
     local x, y = (col-1)*C.cellSize, (row-1)*C.cellSize
     local odd = (col+row) % 2 == 1
@@ -92,6 +98,8 @@ local function terrainTile(v, cell, col, row, time)
         Pixel.blit(v, mound, x+32, y+28, 4)
     elseif cell.ground == "R" then
         Pixel.blit(v, rock, x+31, y+35, 4)
+    elseif cell.ground == "H" then
+        Pixel.blit(v, echoHill, x+32, y+32, 4)
     end
 end
 
@@ -264,7 +272,7 @@ function Map.draw(v, g)
         local tint = state == "ready" and palette.light or palette.coral
         highlightCell(v, cell, state == "occupied" and palette.cream or tint)
         if habitat then
-            local stats = S.stats({ kind = g.selectedKind, level = 1, habitat = habitat })
+            local stats = S.stats({ kind = g.selectedKind, level = 1, habitat = habitat, cell = cell })
             ring(v, cell.x, cell.y, stats.range, tint, 3)
             nvgSave(v)
             nvgGlobalAlpha(v,0.55)

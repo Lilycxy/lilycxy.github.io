@@ -170,7 +170,7 @@ local function restoreTowers(g, data, lineup)
     local occupied, ids, webCount = {}, {}, 0
     for i, item in ipairs(list(data.towers, g.level.maxGuardians)) do
         local tower = record(item, towerFields)
-        assert(lineup[tower.kind] and tower.level >= 1 and tower.level <= 3)
+        assert(lineup[tower.kind] and tower.level >= 1 and tower.level <= C.specializationLevel)
         assert(tower.id >= 1 and tower.id < g.nextId and not ids[tower.id])
         ids[tower.id] = true
         local cell = cellAtIndex(g.level, item.cell)
@@ -204,12 +204,29 @@ local function restoreTowers(g, data, lineup)
     g.selectedTower = reference(g.towers, data.selectedTower)
 end
 
+-- 这些官方版本沿用原路线和每波数量。续玩保留实际余额、在场敌人以及下一只的剩余等待；
+-- 此后的敌人按新版序列与间隔生成。同 ID 的工坊地图仍需匹配完整签名。
+local compatibleMaps = {
+    meadow = { current = "f9a4da72", previous = { ["70447da1"] = true } },
+    sand_bend = { current = "04ddfbf2", previous = { ["668c6794"] = true, ["537cc2ac"] = true } },
+    chirping_grove = { current = "993fa45e", previous = { cfe791b1 = true } },
+    reed_marsh = { current = "c4eaeeaa", previous = { ["5ba35992"] = true, ["4e7965f7"] = true, ["5ce27658"] = true } },
+    clover_wood = { current = "9dea67a0", previous = { ["893da6d8"] = true, ["e62f1fa6"] = true, ["be6e4652"] = true, ["bc00b88b"] = true, ["83e05b39"] = true, ["090dd10c"] = true, ["b8a9340c"] = true, a304c495 = true, bf8a27ca = true } },
+    echo_grotto = { current = "7a66617f", previous = { ["ce83d552"] = true, ["53ede01c"] = true, ["8f8cdc6c"] = true } },
+    reed_causeway = { current = "399b022c", previous = { ["3530a631"] = true, ["6577f82f"] = true, ["2f73ae81"] = true } },
+    acorn_ridge = { current = "e88577fc", previous = { ["28765f18"] = true, ["79a58499"] = true } },
+    herd_crossing = { current = "20ed2bc8", previous = { ["cf602a7b"] = true, ["3182dc0d"] = true, b9e69d7a = true } },
+}
+
 ---@return GameSimulationState
 local function read(data, campaign, defaultSpeed)
     assert(data.version == 1, "存档版本不兼容")
     local level = campaign.levels[campaign.indices[data.levelId]]
     assert(level and campaign:canPlay(level.id), "存档关卡未开放或已移除")
-    assert(data.map == levelSignature(level), "关卡配置已变更")
+    local signature = levelSignature(level)
+    local compatible = compatibleMaps[level.id]
+    assert(data.map == signature or (compatible and signature == compatible.current
+        and compatible.previous[data.map]), "关卡配置已变更")
     local g = Simulation.new(defaultSpeed, level, campaign)
     for k, v in pairs(record(data, gameFields)) do g[k] = v end
     local states = { choosing = true, ready = true, wave = true, won = true, lost = true }

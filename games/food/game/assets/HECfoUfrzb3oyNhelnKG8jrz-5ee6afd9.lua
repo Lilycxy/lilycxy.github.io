@@ -45,7 +45,9 @@ local function hit(g, t, e, damage, effect)
             if cell and cell.brush then return end
         end
     end
-    if C.towers[t.kind].prey == e.kind then damage = damage*1.8 end
+    if C.towers[t.kind].prey == e.kind then
+        damage = damage * (t.level == C.specializationLevel and 2.15 or 1.8)
+    end
     if damage <= 0 then return end
     e.hit = 0.18
     if (e.branches or 0) > 0 then

@@ -4,7 +4,7 @@
     {
       "id": "meadow",
       "name": "晨光草甸",
-      "initialEnergy": 370,
+      "initialEnergy": 160,
       "coreHp": 20,
       "maxGuardians": 10,
       "brushImmuneEnemies": [
@@ -100,7 +100,7 @@
           ]
         ]
       },
-      "initialEnergy": 245,
+      "initialEnergy": 270,
       "coreHp": 15,
       "maxGuardians": 4,
       "brushImmuneEnemies": [
@@ -123,6 +123,10 @@
           "name": "野猪过湾",
           "kinds": [
             "boar",
+            "rabbit",
+            "ant",
+            "mouse",
+            "rabbit",
             "rabbit",
             "ant",
             "mouse"
@@ -170,8 +174,9 @@
           "kinds": [
             "beetle",
             "mouse",
-            "ant",
-            "locust"
+            "beetle",
+            "locust",
+            "boar"
           ],
           "count": 11,
           "gap": 1.2
@@ -183,10 +188,12 @@
             "rabbit",
             "mouse",
             "beetle",
-            "locust"
+            "locust",
+            "rabbit",
+            "beetle"
           ],
           "count": 14,
-          "gap": 1.08
+          "gap": 1.13
         },
         {
           "name": "虫鸣合流",
@@ -258,7 +265,9 @@
             "lizard",
             "rabbit",
             "ant",
-            "mouse"
+            "mouse",
+            "ant",
+            "rabbit"
           ],
           "count": 12,
           "gap": 1.15
@@ -269,7 +278,9 @@
             "deer",
             "locust",
             "beetle",
-            "rabbit"
+            "rabbit",
+            "locust",
+            "beetle"
           ],
           "count": 12,
           "gap": 1.3
@@ -293,10 +304,21 @@
             "rabbit",
             "beetle",
             "lizard",
-            "boar"
+            "locust",
+            "deer",
+            "rabbit",
+            "beetle",
+            "lizard",
+            "boar",
+            "locust",
+            "rabbit",
+            "beetle",
+            "lizard",
+            "locust",
+            "deer"
           ],
           "count": 16,
-          "gap": 1.05
+          "gap": 1.6
         },
         {
           "name": "湿地迁徙",
@@ -311,7 +333,7 @@
             "deer"
           ],
           "count": 22,
-          "gap": 0.9
+          "gap": 1.1
         }
       ],
       "ground": [
@@ -509,7 +531,7 @@
         "TTTTCT.TT.TT......",
         "TTTTTT..........~~",
         ".......TTT.....~~~",
-        ".......TTT......~~",
+        "...H...TTT......~~",
         "....R..TTT....TTTT",
         "~~...........TTTTT",
         "~~~~.......CCCTTTT",
@@ -539,9 +561,19 @@
         { "name": "草甸余响", "kinds": ["rabbit","mouse","ant","locust"], "count": 16, "gap": 1.03 },
         { "name": "会走的柴捆", "kinds": ["bagworm","ant","locust","bagworm","rabbit"], "count": 15, "gap": 1.12 },
         { "name": "甲壳与护枝", "kinds": ["beetle","bagworm","mouse","locust"], "count": 18, "gap": 1.05 },
-        { "name": "林间急行", "kinds": ["boar","rabbit","lizard","aphid","aphid"], "count": 20, "gap": 0.94 },
-        { "name": "树下合流", "kinds": ["bagworm","deer","locust","aphid","aphid","aphid"], "count": 22, "gap": 0.86 },
-        { "name": "守住林缘", "kinds": ["boar","bagworm","aphid","aphid","aphid","beetle","mouse","deer"], "count": 24, "gap": 0.8 }
+        { "name": "林间急行", "kinds": [
+          "rabbit","aphid","lizard","aphid","rabbit",
+          "rabbit","aphid","lizard","aphid","lizard",
+          "rabbit","aphid","lizard","aphid","bagworm",
+          "rabbit","aphid","lizard","aphid","boar"
+        ], "count": 20, "gap": 0.94 },
+        { "name": "树下合流", "kinds": [
+          "bagworm","deer","boar","aphid","aphid","aphid",
+          "bagworm","deer","boar","aphid","aphid","aphid",
+          "bagworm","beetle","boar","aphid","aphid","aphid",
+          "bagworm","boar","boar","aphid"
+        ], "count": 22, "gap": 0.86 },
+        { "name": "守住林缘", "kinds": ["deer","beetle","aphid","aphid","aphid","boar","deer","bagworm"], "count": 24, "gap": 1.02 }
       ]
     },
     {
@@ -578,14 +610,19 @@
         "quicksand": [[10,2],[6,3]]
       },
       "waves": [
-        { "name": "石口足迹", "kinds": ["mouse","bagworm","rabbit","beetle"], "count": 14, "gap": 1.1 },
+        { "name": "石口足迹", "kinds": ["mouse","bagworm","rabbit","beetle"], "count": 14, "gap": 1.55 },
         { "name": "合翅夜行", "kinds": ["moth","mouse","moth","ant"], "count": 15, "gap": 1.12 },
         { "name": "洞壁回声", "kinds": ["moth","locust","boar","bagworm"], "count": 17, "gap": 1.05 },
         { "name": "长腿过弯", "kinds": ["cricket","cricket","rabbit","mouse"], "count": 16, "gap": 1.08 },
         { "name": "蛛网落点", "kinds": ["cricket","locust","aphid","aphid","boar"], "count": 19, "gap": 0.97 },
         { "name": "林影穿洞", "kinds": ["bagworm","moth","beetle","lizard"], "count": 20, "gap": 0.95 },
-        { "name": "深窟折返", "kinds": ["deer","moth","cricket","mouse","locust"], "count": 22, "gap": 0.9 },
-        { "name": "洞口合围", "kinds": ["boar","cricket","moth","bagworm","aphid","aphid","deer"], "count": 25, "gap": 0.84 }
+        { "name": "深窟折返", "kinds": [
+          "deer","moth","cricket","mouse","locust","deer",
+          "moth","cricket","mouse","locust","deer","moth",
+          "cricket","mouse","locust","beetle","moth","cricket",
+          "mouse","locust","deer","moth"
+        ], "count": 22, "gap": 1.12 },
+        { "name": "洞口合围", "kinds": ["boar","cricket","moth","bagworm","aphid","aphid","deer"], "count": 25, "gap": 1.08 }
       ]
     },
     {
@@ -623,13 +660,21 @@
       },
       "waves": [
         { "name": "苇滩来客", "kinds": ["lizard","mouse","bagworm","locust"], "count": 15, "gap": 1.07 },
-        { "name": "举螯护送", "kinds": ["deer","river_crab","rabbit","locust","mouse"], "count": 15, "gap": 1.2 },
-        { "name": "浅滩换位", "kinds": ["boar","river_crab","moth","beetle"], "count": 17, "gap": 1.07 },
+        { "name": "举螯护送", "kinds": [
+          "deer","river_crab","rabbit","locust","mouse","boar",
+          "river_crab","rabbit","locust","mouse","deer","river_crab",
+          "rabbit","locust","mouse"
+        ], "count": 15, "gap": 1.55 },
+        { "name": "浅滩换位", "kinds": [
+          "boar","river_crab","moth","beetle","boar","river_crab",
+          "moth","beetle","beetle","river_crab","moth","beetle",
+          "boar","river_crab","moth","beetle","boar"
+        ], "count": 17, "gap": 1.07 },
         { "name": "长堤水线", "kinds": ["water_snake","lizard","ant","rabbit"], "count": 16, "gap": 1.1 },
         { "name": "泥岸追逐", "kinds": ["water_snake","cricket","mouse","moth"], "count": 19, "gap": 0.99 },
-        { "name": "苇根硬壳", "kinds": ["beetle","bagworm","boar","river_crab"], "count": 20, "gap": 1 },
+        { "name": "苇根硬壳", "kinds": ["beetle","bagworm","boar","river_crab"], "count": 20, "gap": 1.25 },
         { "name": "下游截击", "kinds": ["water_snake","water_snake","rabbit","lizard","boar"], "count": 22, "gap": 0.94 },
-        { "name": "群鹿过堤", "kinds": ["deer","river_crab","cricket","moth","mouse"], "count": 22, "gap": 0.92 },
+        { "name": "群鹿过堤", "kinds": ["deer","river_crab","cricket","moth","mouse"], "count": 22, "gap": 1.35 },
         { "name": "守住苇湾", "kinds": ["water_snake","lizard","deer","river_crab","aphid","aphid","aphid","rabbit"], "count": 25, "gap": 0.85 }
       ]
     },
@@ -668,11 +713,20 @@
       },
       "waves": [
         { "name": "越过林脊", "kinds": ["rabbit","moth","cricket","mouse"], "count": 15, "gap": 1.05 },
-        { "name": "橡实落地", "kinds": ["chipmunk","rabbit","locust","mouse"], "count": 16, "gap": 1.1 },
-        { "name": "末弯疾影", "kinds": ["chipmunk","water_snake","lizard","aphid","aphid"], "count": 17, "gap": 1.03 },
-        { "name": "队尾谷粒", "kinds": ["ant","beetle","deer","spotted_dove"], "count": 16, "gap": 1.12 },
-        { "name": "护送林鸟", "kinds": ["boar","river_crab","spotted_dove","rabbit","mouse"], "count": 19, "gap": 1.03 },
-        { "name": "林下换线", "kinds": ["cricket","moth","chipmunk","bagworm"], "count": 20, "gap": 0.99 },
+        { "name": "橡实落地", "kinds": ["chipmunk","rabbit","locust","mouse"], "count": 16, "gap": 0.9 },
+        { "name": "末弯疾影", "kinds": ["chipmunk","water_snake","lizard","aphid","aphid"], "count": 17, "gap": 0.6 },
+        { "name": "队尾谷粒", "kinds": [
+          "ant","beetle","deer","spotted_dove","ant","beetle",
+          "deer","spotted_dove","ant","beetle","deer","spotted_dove",
+          "ant","beetle","rabbit","spotted_dove"
+        ], "count": 16, "gap": 1.12 },
+        { "name": "护送林鸟", "kinds": [
+          "boar","river_crab","spotted_dove","rabbit","mouse","boar",
+          "river_crab","spotted_dove","rabbit","mouse","boar","river_crab",
+          "spotted_dove","rabbit","mouse","rabbit","river_crab","spotted_dove",
+          "rabbit"
+        ], "count": 19, "gap": 1.03 },
+        { "name": "林下换线", "kinds": ["cricket","moth","chipmunk","bagworm"], "count": 20, "gap": 0.56 },
         { "name": "第二次俯冲", "kinds": ["water_snake","beetle","deer","spotted_dove","chipmunk"], "count": 21, "gap": 0.95 },
         { "name": "末路短跑", "kinds": ["chipmunk","lizard","mouse","cricket","boar"], "count": 22, "gap": 0.91 },
         { "name": "领队与后援", "kinds": ["deer","river_crab","spotted_dove","moth","locust"], "count": 24, "gap": 0.9 },
@@ -717,13 +771,19 @@
         { "name": "举尾试探", "kinds": ["scorpion","ant","beetle","mouse"], "count": 14, "gap": 1.14 },
         { "name": "两处警报", "kinds": ["scorpion","cricket","chipmunk","mouse","boar"], "count": 18, "gap": 1.04 },
         { "name": "重蹄先行", "kinds": ["buffalo","aphid","aphid","mouse","rabbit","locust","cricket","ant","mouse"], "count": 18, "gap": 1.08 },
-        { "name": "泥堤护卫", "kinds": ["deer","river_crab","beetle","water_snake","boar"], "count": 19, "gap": 1.01 },
+        { "name": "泥堤护卫", "kinds": ["mouse","deer","mouse","river_crab","beetle","water_snake","boar"], "count": 19, "gap": 1.01 },
         { "name": "树梢追粮", "kinds": ["deer","spotted_dove","bagworm","moth","mouse"], "count": 21, "gap": 0.98 },
         { "name": "草场重蹄", "kinds": ["buffalo","locust","aphid","aphid","mouse","boar","river_crab","scorpion","chipmunk","rabbit","cricket"], "count": 22, "gap": 0.98 },
         { "name": "折返突袭", "kinds": ["chipmunk","water_snake","cricket","scorpion","mouse"], "count": 23, "gap": 0.94 },
         { "name": "截住护送队", "kinds": ["boar","river_crab","spotted_dove","moth","bagworm","beetle"], "count": 24, "gap": 0.92 },
         { "name": "渡口清道", "kinds": ["scorpion","water_snake","cricket","deer","river_crab","chipmunk"], "count": 24, "gap": 0.9 },
-        { "name": "群兽过渡口", "kinds": ["buffalo","spotted_dove","aphid","aphid","aphid","mouse","mouse","boar","river_crab","water_snake","rabbit","rabbit","rabbit"], "count": 26, "gap": 0.87 }
+        { "name": "群兽过渡口", "kinds": [
+          "buffalo","spotted_dove","aphid","aphid","aphid","boar",
+          "mouse","boar","river_crab","aphid","rabbit","rabbit",
+          "rabbit","buffalo","spotted_dove","aphid","aphid","aphid",
+          "boar","buffalo","boar","river_crab","water_snake","rabbit",
+          "rabbit","rabbit"
+        ], "count": 26, "gap": 0.87 }
       ]
     }
   ]

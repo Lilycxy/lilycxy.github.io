@@ -6,7 +6,7 @@
 -- 群攻或布网加 2 秒，控制、条件追击或特殊选敌加 1 秒，普通攻击默认 0。
 local towers = {
     { id = "frog", unlockStage = 1, affinityStat = "rate", habitats = { "land", "pond" },
-        name = "青蛙", role = "快速捕虫", cost = 60, range = 145, damage = 16, interval = 0.65,
+        name = "青蛙", role = "快速捕虫", cost = 60, range = 125, damage = 14, interval = 0.65,
         prey = "ant", color = { 92, 147, 88, 255 }, pale = { 230, 239, 207, 255 },
         detail = "灵巧的捕虫专家。高频攻击，\n对蚂蚁造成 1.8 倍效果。" },
     { id = "fox", unlockStage = 1, affinityStat = "damage", habitats = { "land", "cave" },
@@ -17,7 +17,7 @@ local towers = {
         name = "猫头鹰", role = "远程减速", cost = 120, range = 245, damage = 23, interval = 1.2,
         prey = "mouse", color = { 132, 120, 164, 255 }, pale = { 236, 230, 244, 255 },
         detail = "远距离守望，减速目标 35%。\n对田鼠造成 1.8 倍效果。" },
-    { id = "wolf", unlockStage = 2, deploySkillBonus = 2, affinityStat = "splash", splashRadius = 65, habitats = { "land" },
+    { id = "wolf", unlockStage = 2, deploySkillBonus = 2, affinityStat = "splash", splashRadius = 65, echoSplashBonus = 56, habitats = { "land" },
         name = "灰狼", role = "群体驱离", cost = 150, range = 170, damage = 39, interval = 1.45,
         prey = "boar", color = { 89, 124, 136, 255 }, pale = { 220, 235, 238, 255 },
         detail = "嚎叫驱离小范围内的动物。\n对野猪造成 1.8 倍效果。" },

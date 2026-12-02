@@ -1,7 +1,7 @@
 local enemies = require("Game.EnemyConfig")
 local guardians = require("Game.TowerConfig")
 local Levels = { cellSize = 64 }
-local habitats = { ["."]="land", T="tree", C="cave", ["~"]="pond" }
+local habitats = { ["."]="land", H="land", T="tree", C="cave", ["~"]="pond" }
 local routes = { ["#"]="#", S="entry", G="core" }
 local directions = { {1,0}, {-1,0}, {0,1}, {0,-1} }
 

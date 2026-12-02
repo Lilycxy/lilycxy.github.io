@@ -63,6 +63,7 @@ local S = {}
 ---@class GameSimulationStats
 ---@field range number
 ---@field splashRadius number
+---@field echoSplashBonus number
 ---@field affinity number
 ---@field damage number
 ---@field interval number
@@ -110,7 +111,7 @@ local S = {}
 
 -- 细分时间步，避免高速动物跳过射程，同时保留冷却余量。
 local MAX_STEP = 1 / 30
-local MAX_LEVEL = 3
+local TRAINED_LEVEL = C.specializationLevel - 1
 
 local function cue(g, name)
     if g.onSound then g.onSound(name) end
@@ -215,22 +216,47 @@ function S.habitatAffinity(kind, habitat)
     return 0.8
 end
 
----@param tower {kind:string, level:integer, spent?:number, habitat?:string}
+local function levelUpPrice(cost, level)
+    if level >= TRAINED_LEVEL then return cost * 28 // 10 end
+    return math.floor(cost * (0.7 + 0.35 * (level - 1)))
+end
+
+---@param tower {kind:string, level:integer, spent?:number, habitat?:string, cell?:BattlefieldCell}
+---@param wave? integer 当前已开始的波数，用于计算回收金额。
 ---@return GameSimulationStats
-function S.stats(tower)
+function S.stats(tower, wave)
     local def = C.towers[tower.kind]
-    local level = math.max(1, math.min(MAX_LEVEL, tower.level))
+    local level = math.max(1, math.min(TRAINED_LEVEL, tower.level))
     local affinity = S.habitatAffinity(tower.kind, tower.habitat)
     local stat = def.affinityStat
+    local echoSplashBonus = tower.cell and tower.cell.ground == "H" and def.echoSplashBonus or 0
     return {
         affinity = affinity,
         range = (def.range + 18 * (level - 1)) * (stat == "range" and affinity or 1),
-        damage = def.damage * (1 + 0.65 * (level - 1)) * (stat == "damage" and affinity or 1),
-        interval = def.interval * 0.9 ^ (level - 1) / (stat == "rate" and affinity or 1),
-        splashRadius = (def.splashRadius or 0) * (stat == "splash" and affinity or 1),
-        upgradeCost = math.floor(def.cost * (0.7 + 0.35 * (level - 1))),
-        sellValue = math.floor((tower.spent or def.cost) * 0.65),
+        damage = def.damage * (1 + 0.55 * (level - 1)) * (stat == "damage" and affinity or 1)
+            * (tower.level == C.specializationLevel and 1.04 or 1),
+        interval = def.interval * 0.93 ^ (level - 1) / (stat == "rate" and affinity or 1),
+        echoSplashBonus = echoSplashBonus,
+        splashRadius = (def.splashRadius or 0) * (stat == "splash" and affinity or 1) + echoSplashBonus,
+        upgradeCost = levelUpPrice(def.cost, level),
+        sellValue = math.floor((tower.spent or def.cost) * (wave == 0 and 1 or 0.65)),
     }
+end
+
+-- 返回可进行的下一项升级价格；余额由按钮和交易入口分别核对。
+---@param g GameSimulationState
+---@param tower GameSimulationTower
+---@return integer?
+function S.upgradeCost(g, tower)
+    if g.state ~= "ready" and g.state ~= "wave" then return nil end
+    if tower.level >= C.specializationLevel then return nil end
+    if tower.level == TRAINED_LEVEL then
+        if #g.towers < g.level.maxGuardians then return nil end
+        for _, guardian in ipairs(g.towers) do
+            if guardian.level < TRAINED_LEVEL then return nil end
+        end
+    end
+    return levelUpPrice(C.towers[tower.kind].cost, tower.level)
 end
 
 ---@param g GameSimulationState
@@ -346,7 +372,15 @@ function S.clickAt(g, x, y, touch)
         clearPreview(g)
         g.selectedTower, g.selectedKind, g.deploying = selected, selected.kind, false
         cue(g, "click")
-        notice(g, "已选中" .. C.towers[selected.kind].name .. "，可升级或回收")
+        local name = C.towers[selected.kind].name
+        if selected.level == TRAINED_LEVEL then
+            notice(g, S.upgradeCost(g, selected) and (name .. "可专精：捕获力 +4%，克制伤害提升至 2.15 倍")
+                or (name .. "已达 3 级，满员且全员达到 3 级后可专精"))
+        elseif selected.level == C.specializationLevel then
+            notice(g, name .. "已完成专精，可回收")
+        else
+            notice(g, "已选中" .. name .. "，可升级或回收")
+        end
         return true
     end
     if not g.deploying then return false end
@@ -387,11 +421,11 @@ function S.upgrade(g)
         notice(g, "请先选中需要升级的守卫")
         return false
     end
-    if tower.level >= MAX_LEVEL then
-        notice(g, "这只守卫已经达到最高等级")
+    local cost = S.upgradeCost(g, tower)
+    if not cost then
+        notice(g, tower.level == C.specializationLevel and "这只守卫已完成专精" or "守卫满员且全员达到 3 级后可专精")
         return false
     end
-    local cost = S.stats(tower).upgradeCost
     if g.energy < cost then
         notice(g, "能源不足，升级需要 " .. cost .. " 能源")
         cue(g, "blocked")
@@ -406,7 +440,8 @@ function S.upgrade(g)
     addEffect(g, "build", tower.x, tower.y, 0.6, tower.kind)
     cue(g, "upgrade")
     local name = C.towers[tower.kind].name
-    notice(g, name .. "升至 " .. tower.level .. " 级")
+    notice(g, tower.level == C.specializationLevel and (name .. "完成专精，克制伤害提升至 2.15 倍")
+        or (name .. "升至 " .. tower.level .. " 级"))
     print("升级" .. name .. "至 " .. tower.level .. " 级，消耗 " .. cost .. " 能源")
     return true
 end
@@ -420,7 +455,7 @@ function S.sell(g)
         notice(g, "请先选中需要出售的守卫")
         return false
     end
-    local value = S.stats(tower).sellValue
+    local value = S.stats(tower, g.wave).sellValue
     local name = C.towers[tower.kind].name
     g.energy = g.energy + value
     for i, other in ipairs(g.towers) do
@@ -481,7 +516,9 @@ end
 local function spawnEnemy(g)
     local wave = g.level.waves[g.wave]
     local kind = assert(wave.kinds[g.spawned % #wave.kinds + 1], "波次缺少敌人")
-    local hp = C.enemies[kind].hp * (1 + 0.16 * (g.wave - 1))
+    -- 前四波留出补防时间，第五波起随阵容成形加快体力成长。
+    local healthScale = 1 + 0.28 * (g.wave - 1) + 0.32 * math.max(0, g.wave - 4)
+    local hp = C.enemies[kind].hp * healthScale
     g.spawned = g.spawned + 1
     local enemy = {
         kind = kind, x = g.level.routeCells[1].x, y = g.level.routeCells[1].y, d = 0.0, facing = -1,

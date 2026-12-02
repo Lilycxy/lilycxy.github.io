@@ -21,7 +21,7 @@ local function details(def, enemies)
     end
     local habitats = {}
     for _, id in ipairs(def.habitats) do habitats[#habitats+1] = C.habitats[id].name end
-    return def.role, (def.detail:gsub("\n", "")), "适宜栖息地为" .. table.concat(habitats, "和") .. "。"
+    return def.role, (def.detail:gsub("\n", "")), "适宜" .. table.concat(habitats, "和") .. "。专精后克制提升至 2.15 倍。"
 end
 
 ---@param state FoodChainMenuState

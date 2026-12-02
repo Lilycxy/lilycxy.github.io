@@ -3,6 +3,7 @@ local C = {}
 C.enemies = require("Game.EnemyConfig")
 C.cellSize = Levels.cellSize
 C.lineupSlots = 8
+C.specializationLevel = 4
 ---@type string[]
 C.order = {}
 ---@type table<string, table>
@@ -27,7 +28,8 @@ for i, tower in ipairs(require("Game.TowerConfig")) do
     tower.habitatNames = table.concat(names, " / ")
 end
 
-C.defaultLevel = Levels.compile(require("Game.DefaultLevel"))
+local defaultMap = require("Game.DefaultLevel")
+C.defaultLevel = Levels.compile(defaultMap)
 ---@type BattlefieldLevel[]
 C.levels = { C.defaultLevel }
 ---@type string[]
